@@ -10,6 +10,7 @@
 !/IISiT/
 !/Applied_aspects_of_graph_theory/
 !/Computer_Vision/
+Computer_Vision/**/models/*.pth
 
 
 # ==========================================
@@ -80,4 +81,4 @@ build/
 ~$*
 
 
-.pth
+*.pth
