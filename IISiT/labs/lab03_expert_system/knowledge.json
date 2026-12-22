@@ -1,0 +1,1773 @@
+{
+  "title": "Экспертная система диагностики JARV",
+  "version": "1.1",
+  "language": "ru",
+  "scope": "Выбранное устройство ESP32-C3 и зависимые сервисы; результаты текущих разрешённых диагностических проверок.",
+  "values": {
+    "yes": "да",
+    "no": "нет",
+    "unknown": "неизвестно"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Espressif Systems. ESP Hardware Design Guidelines: ESP32-C3. Schematic Checklist, разделы Power Supply и Chip Power-up and Reset Timing.",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S02",
+      "title": "Espressif Systems. esptool release-v4. Boot Mode Selection: ESP32-C3 (Boot Log).",
+      "url": "https://docs.espressif.com/projects/esptool/en/release-v4/esp32c3/advanced-topics/boot-mode-selection.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S03",
+      "title": "Espressif Systems. ESP-IDF v5.1 Programming Guide. Wi-Fi Driver: ESP32-C3, разделы Wi-Fi Event Description и Wi-Fi Station General Scenario.",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-guides/wifi.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S04",
+      "title": "Eclipse Mosquitto. mosquitto.conf man page, параметры listener, password_file, acl_file и плагины аутентификации.",
+      "url": "https://mosquitto.org/man/mosquitto-conf-5.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S05",
+      "title": "Eclipse Mosquitto. mosquitto_sub man page, параметры -t, -R, -v.",
+      "url": "https://mosquitto.org/man/mosquitto_sub-1.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S06",
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16 Documentation. pg_isready.",
+      "url": "https://www.postgresql.org/docs/16/app-pg-isready.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S07",
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16 Documentation. psql, параметр -c.",
+      "url": "https://www.postgresql.org/docs/16/app-psql.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S08",
+      "title": "Docker Inc. Docker Docs. docker container logs.",
+      "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S09",
+      "title": "NGINX. Module ngx_http_proxy_module, директива proxy_pass.",
+      "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S10",
+      "title": "Описание архитектуры системы JARV, предоставленное разработчиком (Большаков В., 02.12.2026): ESP32-C3, Wi-Fi, MQTT, backend, контейнеры, PostgreSQL и пользовательский интерфейс.",
+      "url": null,
+      "access_date": null
+    },
+    {
+      "id": "S11",
+      "title": "СГТУ имени Гагарина Ю. А. Лабораторная работа 01 «База знаний» по дисциплине ИИСиТ. Методические указания, материалы курса.",
+      "url": null,
+      "access_date": null
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "K01",
+      "statement": "Для запуска ESP32-C3 требуется корректное питание и соблюдение условий сброса.",
+      "source_ids": [
+        "S01"
+      ],
+      "context": "Низковольтный логический узел; напряжение оценивается по документации конкретной платы.",
+      "confidence": "Высокая: документация производителя."
+    },
+    {
+      "id": "K02",
+      "statement": "Журнал загрузки позволяет различать штатный запуск и режим загрузчика.",
+      "source_ids": [
+        "S02"
+      ],
+      "context": "Доступ к UART и журналу старта; отсутствие лога само по себе не доказывает отказ чипа.",
+      "confidence": "Высокая: описаны режимы запуска."
+    },
+    {
+      "id": "K03",
+      "statement": "Подключение станции Wi-Fi и получение пригодного IP — разные этапы; без IP сетевая диагностика MQTT преждевременна.",
+      "source_ids": [
+        "S03"
+      ],
+      "context": "ESP32-C3 в режиме станции; проверяется текущая сессия.",
+      "confidence": "Высокая: документированный порядок событий."
+    },
+    {
+      "id": "K04",
+      "statement": "Отрицательный TCP-тест MQTT не различает отказ сетевого пути и слушателя брокера; порядок их проверки может задаваться пользователем.",
+      "source_ids": [
+        "S03",
+        "S04"
+      ],
+      "context": "Проверка с точки зрения выбранного устройства. Варианты порядка проверки — проектное предпочтение, а не свидетельство причины.",
+      "confidence": "Средняя: диагностическая эвристика по документации."
+    },
+    {
+      "id": "K05",
+      "statement": "Успешный TCP-тест не гарантирует успешной MQTT-аутентификации; её результат проверяется отдельно.",
+      "source_ids": [
+        "S04"
+      ],
+      "context": "Брокер с настроенной авторизацией; используется явный ответ об отказе, а не тайм-аут.",
+      "confidence": "Высокая: механизм доступа описан."
+    },
+    {
+      "id": "K06",
+      "statement": "Получение сообщения зависит от совпадения темы, фактической публикации и доступов клиента.",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S10"
+      ],
+      "context": "Ожидаемые топики и тестовое событие задаются конфигурацией JARV; проверяются свежие сообщения.",
+      "confidence": "Высокая: документированный механизм подписки; топики — проектное знание."
+    },
+    {
+      "id": "K07",
+      "statement": "Готовность PostgreSQL к соединениям не равна успешной проверке запросом с нужными учётными данными.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "context": "Из окружения backend выполняется соединение и SELECT 1; pg_isready — вспомогательная проверка.",
+      "confidence": "Высокая: назначение утилит документировано."
+    },
+    {
+      "id": "K08",
+      "statement": "Для проверки backend следует отдельно проверить прямой API и при необходимости журнал процесса или контейнера.",
+      "source_ids": [
+        "S08",
+        "S10"
+      ],
+      "context": "Разрешённый тестовый запрос должен возвращать ожидаемый код и данные.",
+      "confidence": "Средняя: процедура диагностики — проектное обобщение."
+    },
+    {
+      "id": "K09",
+      "statement": "При исправных прямом API и доставке телеметрии проблема представления может находиться в прокси или клиентском приложении.",
+      "source_ids": [
+        "S09",
+        "S10"
+      ],
+      "context": "Сравнивается одно и то же актуальное состояние; проверяются запросы клиента и маршрут proxy_pass.",
+      "confidence": "Средняя: признаки задают направление, не доказывают причину."
+    },
+    {
+      "id": "K10",
+      "statement": "Неизвестное значение не равно отрицательному; при неизвестном предусловии следует запросить проверку, а не выдавать необоснованный диагноз.",
+      "source_ids": [
+        "S11"
+      ],
+      "context": "Общее правило принятия решения.",
+      "confidence": "Высокая: явное требование методики."
+    },
+    {
+      "id": "K11",
+      "statement": "При блокирующей неисправности проверка зависимого участка в той же диагностической цепочке откладывается; независимые серверные факты сохраняются.",
+      "source_ids": [
+        "S03",
+        "S10",
+        "S11"
+      ],
+      "context": "Модель первичной локализации; вторичные неисправности после восстановления могут сохраниться.",
+      "confidence": "Средняя: выбранная политика диагностики."
+    },
+    {
+      "id": "K12",
+      "statement": "Несколько независимых обоснованных направлений сохраняются до уточнения порядка проверок; отсутствие выявленного сбоя не означает абсолютной исправности.",
+      "source_ids": [
+        "S11"
+      ],
+      "context": "Сеанс охватывает выбранное устройство и связанные сервисы.",
+      "confidence": "Средняя: методическая стратегия ограниченной модели."
+    }
+  ],
+  "variables": [
+    {
+      "id": "V01",
+      "name": "Питание",
+      "type": "Ограничение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "На плате присутствует штатное стабильное питание, проверенное по спецификации.",
+      "knowledge": [
+        "K01"
+      ],
+      "question": "Питание платы штатное?"
+    },
+    {
+      "id": "V02",
+      "name": "Загрузка",
+      "type": "Ограничение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Приложение ESP32-C3 штатно запустилось; проверен журнал старта или контрольный признак.",
+      "knowledge": [
+        "K02"
+      ],
+      "question": "Приложение ESP32-C3 запустилось?"
+    },
+    {
+      "id": "V03",
+      "name": "Wi-Fi",
+      "type": "Ограничение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Станция подключена к заданной точке доступа в текущей сессии.",
+      "knowledge": [
+        "K03"
+      ],
+      "question": "Устройство подключилось к заданной сети Wi-Fi?"
+    },
+    {
+      "id": "V04",
+      "name": "IP",
+      "type": "Ограничение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Получен действующий IP-адрес с необходимыми параметрами сети.",
+      "knowledge": [
+        "K03"
+      ],
+      "question": "Получен действующий IP-адрес?"
+    },
+    {
+      "id": "V05",
+      "name": "Приоритет проверки",
+      "type": "Цель / предпочтение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "При недоступном MQTT-порте: Д — сначала проверить сетевой путь; Н — сначала проверить брокер; ? — предпочтение не задано.",
+      "knowledge": [
+        "K04"
+      ],
+      "question": "Сначала проверить сетевой путь? (да: сеть; нет: брокер; ?: оба)"
+    },
+    {
+      "id": "V06",
+      "name": "TCP MQTT",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "TCP-соединение с настроенным адресом и портом MQTT установлено.",
+      "knowledge": [
+        "K04"
+      ],
+      "question": "Установлено TCP-соединение с адресом и портом MQTT?"
+    },
+    {
+      "id": "V07",
+      "name": "MQTT-сессия",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Брокер принял MQTT CONNECT (нет — получен явный отказ доступа; тайм-аут — неизвестно).",
+      "knowledge": [
+        "K05"
+      ],
+      "question": "MQTT CONNECT принят? (нет: явный отказ; ?: тайм-аут/не проверено)"
+    },
+    {
+      "id": "V08",
+      "name": "Топик",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Тема публикации и фильтр подписки соответствуют конфигурации выбранного устройства.",
+      "knowledge": [
+        "K06"
+      ],
+      "question": "Топик и фильтр подписки соответствуют конфигурации?"
+    },
+    {
+      "id": "V09",
+      "name": "Телеметрия",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Разрешённый независимый подписчик получил свежее ожидаемое тестовое сообщение за установленный интервал.",
+      "knowledge": [
+        "K06"
+      ],
+      "question": "Получено свежее тестовое сообщение независимым подписчиком?"
+    },
+    {
+      "id": "V10",
+      "name": "API",
+      "type": "Ограничение",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Прямой разрешённый запрос к backend (минуя UI и прокси) дал ожидаемые код и данные.",
+      "knowledge": [
+        "K08"
+      ],
+      "question": "Прямой запрос к backend успешен?"
+    },
+    {
+      "id": "V11",
+      "name": "PostgreSQL",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Из окружения backend с его разрешёнными реквизитами соединение и SELECT 1 успешны.",
+      "knowledge": [
+        "K07"
+      ],
+      "question": "Соединение с PostgreSQL и SELECT 1 из backend успешны?"
+    },
+    {
+      "id": "V12",
+      "name": "Интерфейс",
+      "type": "Факт",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "check": "Сайт или приложение корректно отображает актуальные данные выбранного устройства.",
+      "knowledge": [
+        "K09"
+      ],
+      "question": "Клиентский интерфейс отображает актуальное состояние?"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "A01",
+      "name": "Конечное устройство",
+      "applicability": "Питание и запуск ESP32-C3. Проверить питание, низковольтные соединения и журнал загрузки; после устранения повторить проверку.",
+      "limitations": "Недостаточно для вывода о конкретной микросхеме, датчике или сервоприводе."
+    },
+    {
+      "id": "A02",
+      "name": "Сетевой участок",
+      "applicability": "Wi-Fi, получение IP и сетевой путь к серверу. Проверить конфигурацию сети и доступность хоста.",
+      "limitations": "Не различает неверный маршрут, сетевой фильтр и выключенный хост."
+    },
+    {
+      "id": "A03",
+      "name": "Обмен по MQTT",
+      "applicability": "TCP-порт брокера, аутентификация, топики, доставка свежего сообщения. Проверить соответствующий элемент цепочки.",
+      "limitations": "Отсутствие телеметрии не доказывает отказ самого брокера."
+    },
+    {
+      "id": "A04",
+      "name": "Серверная часть",
+      "applicability": "Прямой API и PostgreSQL. Проверить доступность БД, конфигурацию и журнал backend.",
+      "limitations": "Не локализует точный дефект кода или контейнера."
+    },
+    {
+      "id": "A05",
+      "name": "Пользовательский интерфейс",
+      "applicability": "При рабочем API и подтверждённой телеметрии проверить прокси, запросы и отображение клиента.",
+      "limitations": "Не утверждает, что ошибочен именно frontend; проверяются также прокси и клиентский путь."
+    }
+  ],
+  "policy": {
+    "unknown": "unknown: явно неизвестный результат; отсутствующий ключ: факт не введён. Ни один из них не равен no.",
+    "priority": "100: ограничения; 90: промежуточные факты; 80: уточнения; 50: рекомендации/отсутствие признаков",
+    "exclude": "исключить указанные направления только для текущего сеанса",
+    "tie": "Все допустимые направления сохраняются; вывод сортируется по приоритету. При одинаковом максимальном приоритете предлагается уточнить порядок проверки.",
+    "fallback": "Если нет доказанного результата или явного уточнения, предложить ближайшую непроверенную предпосылку; иначе сообщить о непокрытой комбинации.",
+    "condition": "ИЛИ между groups, И внутри all",
+    "scope_checks": "Если наблюдения разновременны или противоречивы, запросить повторную проверку; не считать все формальные комбинации физически допустимыми."
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "group": "Ограничение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V01",
+              "value": "no"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "variable": "V02",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "exclude",
+      "target": [
+        "A02",
+        "A03"
+      ],
+      "action": "Отложить вывод о зависимых сетевом и MQTT-участках выбранного устройства.",
+      "knowledge": [
+        "K01",
+        "K02",
+        "K11"
+      ],
+      "tests": [
+        "T01",
+        "T02",
+        "T18"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "R02",
+      "group": "Ограничение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V03",
+              "value": "no"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "variable": "V04",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "exclude",
+      "target": [
+        "A03"
+      ],
+      "action": "Отложить вывод о MQTT до восстановления сетевых предусловий.",
+      "knowledge": [
+        "K03",
+        "K11"
+      ],
+      "tests": [
+        "T03",
+        "T04"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "R03",
+      "group": "Ограничение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V10",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "exclude",
+      "target": [
+        "A05"
+      ],
+      "action": "Не локализовать сбой в интерфейсе, пока прямой API не проходит проверку.",
+      "knowledge": [
+        "K08",
+        "K09",
+        "K11"
+      ],
+      "tests": [
+        "T10",
+        "T11",
+        "T15",
+        "T18"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "R04",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V01",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A01",
+      "action": "Проверить питание платы по её спецификации.",
+      "knowledge": [
+        "K01"
+      ],
+      "tests": [
+        "T01",
+        "T18"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R05",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V01",
+              "value": "yes"
+            },
+            {
+              "variable": "V02",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A01",
+      "action": "Проверить журнал загрузки и состояние прошивки.",
+      "knowledge": [
+        "K01",
+        "K02"
+      ],
+      "tests": [
+        "T02"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R06",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V02",
+              "value": "yes"
+            },
+            {
+              "variable": "V03",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A02",
+      "action": "Проверить SSID, параметры подключения, доступность точки доступа.",
+      "knowledge": [
+        "K03"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R07",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V03",
+              "value": "yes"
+            },
+            {
+              "variable": "V04",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A02",
+      "action": "Проверить DHCP или статическую IP-конфигурацию.",
+      "knowledge": [
+        "K03"
+      ],
+      "tests": [
+        "T04"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R08",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V04",
+              "value": "yes"
+            },
+            {
+              "variable": "V06",
+              "value": "no"
+            },
+            {
+              "variable": "V05",
+              "value": "yes"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "variable": "V04",
+              "value": "yes"
+            },
+            {
+              "variable": "V06",
+              "value": "no"
+            },
+            {
+              "variable": "V05",
+              "value": "unknown"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A02",
+      "action": "Проверить маршрут, фильтрацию и работоспособность серверного хоста.",
+      "knowledge": [
+        "K04"
+      ],
+      "tests": [
+        "T05",
+        "T19"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R09",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V04",
+              "value": "yes"
+            },
+            {
+              "variable": "V06",
+              "value": "no"
+            },
+            {
+              "variable": "V05",
+              "value": "no"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "variable": "V04",
+              "value": "yes"
+            },
+            {
+              "variable": "V06",
+              "value": "no"
+            },
+            {
+              "variable": "V05",
+              "value": "unknown"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A03",
+      "action": "Проверить MQTT listener, адрес, порт и сетевую фильтрацию.",
+      "knowledge": [
+        "K04"
+      ],
+      "tests": [
+        "T06",
+        "T19"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R10",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "D01",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A03",
+      "action": "Проверить параметры MQTT-аутентификации и сообщения брокера.",
+      "knowledge": [
+        "K05"
+      ],
+      "tests": [
+        "T07"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R11",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V07",
+              "value": "yes"
+            },
+            {
+              "variable": "V08",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A03",
+      "action": "Сверить используемый топик и фильтр подписки с конфигурацией.",
+      "knowledge": [
+        "K06"
+      ],
+      "tests": [
+        "T08"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R12",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V07",
+              "value": "yes"
+            },
+            {
+              "variable": "V08",
+              "value": "yes"
+            },
+            {
+              "variable": "V09",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A03",
+      "action": "Проверить публикацию, ACL и прохождение свежего сообщения.",
+      "knowledge": [
+        "K06"
+      ],
+      "tests": [
+        "T09"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R13",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "D02",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A04",
+      "action": "Проверить соединение и доступы PostgreSQL, затем повторить тест API.",
+      "knowledge": [
+        "K07",
+        "K08"
+      ],
+      "tests": [
+        "T10",
+        "T18"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R14",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V10",
+              "value": "no"
+            },
+            {
+              "variable": "V11",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A04",
+      "action": "Проверить backend-процесс, конфигурацию и журнал контейнера.",
+      "knowledge": [
+        "K07",
+        "K08"
+      ],
+      "tests": [
+        "T11"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R15",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V10",
+              "value": "yes"
+            },
+            {
+              "variable": "V11",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A04",
+      "action": "Проверить доступ к БД: успешный тест API не подтверждает все операции БД.",
+      "knowledge": [
+        "K07",
+        "K08"
+      ],
+      "tests": [
+        "T12"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R16",
+      "group": "Рекомендация",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "D03",
+              "value": "yes"
+            },
+            {
+              "variable": "V12",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "recommend",
+      "target": "A05",
+      "action": "Проверить маршрут прокси, запросы клиента и отображение актуального состояния.",
+      "knowledge": [
+        "K09"
+      ],
+      "tests": [
+        "T13"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R17",
+      "group": "Уточнение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V01",
+              "value": "unknown"
+            }
+          ]
+        }
+      ],
+      "kind": "clarify",
+      "target": "V01",
+      "action": "Проверить питание конечного устройства.",
+      "knowledge": [
+        "K01",
+        "K10"
+      ],
+      "tests": [
+        "T14"
+      ],
+      "priority": 80
+    },
+    {
+      "id": "R18",
+      "group": "Уточнение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V10",
+              "value": "no"
+            },
+            {
+              "variable": "V11",
+              "value": "unknown"
+            }
+          ]
+        }
+      ],
+      "kind": "clarify",
+      "target": "V11",
+      "action": "Проверить доступ к PostgreSQL для различения серверных причин.",
+      "knowledge": [
+        "K07",
+        "K08",
+        "K10"
+      ],
+      "tests": [
+        "T15"
+      ],
+      "priority": 80
+    },
+    {
+      "id": "R19",
+      "group": "Уточнение",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V09",
+              "value": "unknown"
+            },
+            {
+              "variable": "V10",
+              "value": "yes"
+            },
+            {
+              "variable": "V12",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "clarify",
+      "target": "V09",
+      "action": "Проверить доставку свежей телеметрии, прежде чем локализовать сбой в UI.",
+      "knowledge": [
+        "K06",
+        "K09",
+        "K10"
+      ],
+      "tests": [
+        "T16"
+      ],
+      "priority": 80
+    },
+    {
+      "id": "R20",
+      "group": "Отказ",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V01",
+              "value": "yes"
+            },
+            {
+              "variable": "V02",
+              "value": "yes"
+            },
+            {
+              "variable": "V03",
+              "value": "yes"
+            },
+            {
+              "variable": "V04",
+              "value": "yes"
+            },
+            {
+              "variable": "V06",
+              "value": "yes"
+            },
+            {
+              "variable": "V07",
+              "value": "yes"
+            },
+            {
+              "variable": "V08",
+              "value": "yes"
+            },
+            {
+              "variable": "V09",
+              "value": "yes"
+            },
+            {
+              "variable": "V10",
+              "value": "yes"
+            },
+            {
+              "variable": "V11",
+              "value": "yes"
+            },
+            {
+              "variable": "V12",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "kind": "no_issue",
+      "target": null,
+      "action": "В рамках выполненных проверок признаки неисправности не обнаружены.",
+      "knowledge": [
+        "K12"
+      ],
+      "tests": [
+        "T17"
+      ],
+      "priority": 50
+    },
+    {
+      "id": "R21",
+      "group": "Промежуточный вывод",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V06",
+              "value": "yes"
+            },
+            {
+              "variable": "V07",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "derive",
+      "target": "D01",
+      "action": "Установлен TCP, но MQTT CONNECT отклонён.",
+      "knowledge": [
+        "K04",
+        "K05"
+      ],
+      "priority": 90
+    },
+    {
+      "id": "R22",
+      "group": "Промежуточный вывод",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V10",
+              "value": "no"
+            },
+            {
+              "variable": "V11",
+              "value": "no"
+            }
+          ]
+        }
+      ],
+      "kind": "derive",
+      "target": "D02",
+      "action": "Оба независимых серверных теста не пройдены.",
+      "knowledge": [
+        "K07",
+        "K08"
+      ],
+      "priority": 90
+    },
+    {
+      "id": "R23",
+      "group": "Промежуточный вывод",
+      "conditions": [
+        {
+          "all": [
+            {
+              "variable": "V09",
+              "value": "yes"
+            },
+            {
+              "variable": "V10",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "kind": "derive",
+      "target": "D03",
+      "action": "Подтверждены телеметрия и прямой API.",
+      "knowledge": [
+        "K06",
+        "K08",
+        "K09"
+      ],
+      "priority": 90
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "description": "Нет питания",
+      "facts": {
+        "V01": "no",
+        "V02": "unknown",
+        "V03": "unknown",
+        "V04": "unknown",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A01"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A02",
+          "A03"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T02",
+      "description": "Нет штатной загрузки",
+      "facts": {
+        "V01": "yes",
+        "V02": "no",
+        "V03": "unknown",
+        "V04": "unknown",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A01"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A02",
+          "A03"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T03",
+      "description": "Сеть Wi-Fi недоступна",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "no",
+        "V04": "unknown",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A02"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A03"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T04",
+      "description": "Wi-Fi есть, IP нет",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "no",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A02"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A03"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T05",
+      "description": "Порт недоступен, сначала сеть",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "no",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A02"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T06",
+      "description": "Порт недоступен, сначала брокер",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "no",
+        "V06": "no",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A03"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T07",
+      "description": "Явный отказ доступа MQTT",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "no",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A03"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T08",
+      "description": "Неверный топик",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "no",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A03"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T09",
+      "description": "Нет телеметрии, UI не обновился",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "no",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "no"
+      },
+      "expected": {
+        "recommendations": [
+          "A03"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T10",
+      "description": "API и БД не проходят тест",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "no",
+        "V11": "no",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A04"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A05"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T11",
+      "description": "API не работает, БД отвечает",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "no",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A04"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A05"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T12",
+      "description": "API работает, тест БД не прошёл",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "yes",
+        "V11": "no",
+        "V12": "yes"
+      },
+      "expected": {
+        "recommendations": [
+          "A04"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T13",
+      "description": "API и MQTT исправны, UI нет",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "no"
+      },
+      "expected": {
+        "recommendations": [
+          "A05"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T14",
+      "description": "Питание не проверено",
+      "facts": {
+        "V01": "unknown",
+        "V02": "unknown",
+        "V03": "unknown",
+        "V04": "unknown",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "unknown",
+        "V11": "unknown",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [
+          "V01"
+        ],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T15",
+      "description": "API не работает, БД не проверена",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "no",
+        "V11": "unknown",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [
+          "V11"
+        ],
+        "excluded": [
+          "A05"
+        ],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T16",
+      "description": "UI не работает, телеметрия неизвестна",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "no"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [
+          "V09"
+        ],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false
+      }
+    },
+    {
+      "id": "T17",
+      "description": "Все проверки успешны",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "yes",
+        "V06": "yes",
+        "V07": "yes",
+        "V08": "yes",
+        "V09": "yes",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "yes"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": true,
+        "tie": false
+      }
+    },
+    {
+      "id": "T18",
+      "description": "Независимые сбои устройства и БД",
+      "facts": {
+        "V01": "no",
+        "V02": "unknown",
+        "V03": "unknown",
+        "V04": "unknown",
+        "V05": "unknown",
+        "V06": "unknown",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "no",
+        "V11": "no",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A01",
+          "A04"
+        ],
+        "clarify": [],
+        "excluded": [
+          "A02",
+          "A03",
+          "A05"
+        ],
+        "no_issue": false,
+        "tie": true
+      }
+    },
+    {
+      "id": "T19",
+      "description": "Порт недоступен, приоритет не задан",
+      "facts": {
+        "V01": "yes",
+        "V02": "yes",
+        "V03": "yes",
+        "V04": "yes",
+        "V05": "unknown",
+        "V06": "no",
+        "V07": "unknown",
+        "V08": "unknown",
+        "V09": "unknown",
+        "V10": "yes",
+        "V11": "yes",
+        "V12": "unknown"
+      },
+      "expected": {
+        "recommendations": [
+          "A02",
+          "A03"
+        ],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": true
+      }
+    },
+    {
+      "id": "T20",
+      "description": "Нет подходящего правила, часть проверок неизвестна",
+      "facts": {
+        "V01": "yes",
+        "V02": "unknown"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false,
+        "status": "insufficient",
+        "missing": [
+          "V02"
+        ]
+      }
+    },
+    {
+      "id": "T21",
+      "description": "Противоречие двух фактов о питании и загрузке",
+      "facts": {
+        "V01": "no",
+        "V02": "yes"
+      },
+      "expected": {
+        "recommendations": [],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false,
+        "status": "inconsistent"
+      }
+    },
+    {
+      "id": "T22",
+      "description": "Невведённый факт не равен явному unknown",
+      "facts": {},
+      "expected": {
+        "recommendations": [],
+        "clarify": [],
+        "excluded": [],
+        "no_issue": false,
+        "tie": false,
+        "status": "insufficient",
+        "missing": [
+          "V01"
+        ]
+      }
+    }
+  ],
+  "derived": [
+    {
+      "id": "D01",
+      "name": "MQTT CONNECT явно отклонён",
+      "values": [
+        "yes"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Не проходят проверки API и БД",
+      "values": [
+        "yes"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Телеметрия и прямой API подтверждены",
+      "values": [
+        "yes"
+      ]
+    }
+  ]
+}

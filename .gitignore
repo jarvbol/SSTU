@@ -1,0 +1,62 @@
+# ==========================================
+# Allowed subjects
+# ==========================================
+
+/*
+
+!/.gitignore
+!/README.md
+
+!/IISiT/
+
+
+# ==========================================
+# Global exclusions
+# ==========================================
+
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# AI agent runtime
+.github/modernize/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# JavaScript
+node_modules/
+dist/
+.next/
+
+# Rust
+target/
+
+# Java
+.gradle/
+*.class
+
+# .NET
+bin/
+obj/
+
+# Build artifacts
+build/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary Office files
+~$*

@@ -1,0 +1,1467 @@
+{
+  "title": "Семантическая сеть JARV",
+  "version": "1.0",
+  "description": "Учебное представление структуры и диагностических проверок JARV. Не отражает состояние оборудования в реальном времени.",
+  "sources": [
+    {
+      "id": "M01",
+      "title": "Методические указания СГТУ: ЛР №2 «Семантическая сеть», материалы курса, 2026.",
+      "kind": "method"
+    },
+    {
+      "id": "L01",
+      "title": "Большаков В. ЛР №1 «База знаний», 02.12.2026; паспорта K01–K12 и переменные V01–V12.",
+      "kind": "prior_work"
+    },
+    {
+      "id": "J01",
+      "title": "Описание архитектуры JARV, предоставленное разработчиком: ESP32-C3, Orange Pi 5, MQTT, Go backend, PostgreSQL, Nginx, React/TypeScript, топики home/light/<id>/state и /command.",
+      "kind": "project"
+    },
+    {
+      "id": "A01",
+      "title": "Модельное допущение для учебной сети: логические экземпляры сервисов, домашняя точка доступа, размещение сервисов и диагностические связи; не результаты автоматического обследования.",
+      "kind": "assumption"
+    },
+    {
+      "id": "S01",
+      "title": "Espressif Systems. ESP Hardware Design Guidelines: ESP32-C3. Schematic Checklist, разделы Power Supply и Chip Power-up and Reset Timing.",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S02",
+      "title": "Espressif Systems. esptool release-v4. Boot Mode Selection: ESP32-C3 (Boot Log).",
+      "url": "https://docs.espressif.com/projects/esptool/en/release-v4/esp32c3/advanced-topics/boot-mode-selection.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S03",
+      "title": "Espressif Systems. ESP-IDF v5.1 Programming Guide. Wi-Fi Driver: ESP32-C3, разделы Wi-Fi Event Description и Wi-Fi Station General Scenario.",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-guides/wifi.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S04",
+      "title": "Eclipse Mosquitto. mosquitto.conf man page, параметры listener, password_file, acl_file и плагины аутентификации.",
+      "url": "https://mosquitto.org/man/mosquitto-conf-5.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S05",
+      "title": "Eclipse Mosquitto. mosquitto_sub man page, параметры -t, -R, -v.",
+      "url": "https://mosquitto.org/man/mosquitto_sub-1.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S06",
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16 Documentation. pg_isready.",
+      "url": "https://www.postgresql.org/docs/16/app-pg-isready.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S07",
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16 Documentation. psql, параметр -c.",
+      "url": "https://www.postgresql.org/docs/16/app-psql.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S08",
+      "title": "Docker Inc. Docker Docs. docker container logs.",
+      "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    },
+    {
+      "id": "S09",
+      "title": "NGINX. Module ngx_http_proxy_module, директива proxy_pass.",
+      "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+      "kind": "documentation",
+      "access_date": "2026-12-02"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "C01",
+      "label": "Компонент системы",
+      "type": "class",
+      "definition": "Общий класс аппаратных и программных компонентов.",
+      "source_ids": [
+        "M01",
+        "J01"
+      ]
+    },
+    {
+      "id": "C02",
+      "label": "Аппаратный компонент",
+      "type": "class",
+      "definition": "Физический элемент вычислительной или сетевой инфраструктуры.",
+      "source_ids": [
+        "M01",
+        "J01"
+      ]
+    },
+    {
+      "id": "C03",
+      "label": "Программный компонент",
+      "type": "class",
+      "definition": "Программа, сервис или клиентское приложение.",
+      "source_ids": [
+        "M01",
+        "J01"
+      ]
+    },
+    {
+      "id": "C04",
+      "label": "Контроллер",
+      "type": "class",
+      "definition": "Аппаратный узел, управляющий конечной периферией.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C05",
+      "label": "Серверный узел",
+      "type": "class",
+      "definition": "Вычислительная платформа для размещения сервисов.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C06",
+      "label": "Сервис",
+      "type": "class",
+      "definition": "Программный компонент, предоставляющий функцию другим компонентам.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C07",
+      "label": "Клиентский интерфейс",
+      "type": "class",
+      "definition": "Приложение для взаимодействия пользователя с системой.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C08",
+      "label": "MQTT-брокер",
+      "type": "class",
+      "definition": "Сервис доставки MQTT-сообщений между клиентами.",
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "id": "C09",
+      "label": "Backend-сервис",
+      "type": "class",
+      "definition": "Серверная прикладная логика и API.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C10",
+      "label": "Сервис СУБД",
+      "type": "class",
+      "definition": "Сервис доступа к структурированным данным.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "id": "C11",
+      "label": "HTTP-прокси",
+      "type": "class",
+      "definition": "Сервис пересылки HTTP-запросов на upstream.",
+      "source_ids": [
+        "S09"
+      ]
+    },
+    {
+      "id": "C12",
+      "label": "MQTT-топик",
+      "type": "class",
+      "definition": "Именованный канал адресации MQTT-сообщений.",
+      "source_ids": [
+        "S05"
+      ]
+    },
+    {
+      "id": "C13",
+      "label": "Диагностическая проверка",
+      "type": "class",
+      "definition": "Процедура получения наблюдаемого диагностического факта.",
+      "source_ids": [
+        "L01"
+      ]
+    },
+    {
+      "id": "C14",
+      "label": "Система умного дома",
+      "type": "class",
+      "definition": "Система управления и мониторинга домашних устройств.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "C15",
+      "label": "Точка доступа Wi-Fi",
+      "type": "class",
+      "definition": "Аппаратный узел беспроводного подключения станции.",
+      "source_ids": [
+        "S03"
+      ]
+    },
+    {
+      "id": "I01",
+      "label": "JARV",
+      "type": "instance",
+      "definition": "Разрабатываемая интеллектуальная система умного дома.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I02",
+      "label": "light_0000 / ESP32-C3",
+      "type": "instance",
+      "definition": "Выбранный контроллер освещения в системе JARV.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I03",
+      "label": "Orange Pi 5",
+      "type": "instance",
+      "definition": "Серверная платформа JARV.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I04",
+      "label": "MQTT-брокер JARV",
+      "type": "instance",
+      "definition": "Логический экземпляр брокера для обмена с устройствами; конкретная реализация не фиксируется.",
+      "source_ids": [
+        "J01",
+        "A01"
+      ]
+    },
+    {
+      "id": "I05",
+      "label": "Go backend",
+      "type": "instance",
+      "definition": "Серверное приложение JARV с HTTP API.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I06",
+      "label": "PostgreSQL (jarv-postgres)",
+      "type": "instance",
+      "definition": "Контейнер базы данных системы.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I07",
+      "label": "Nginx JARV",
+      "type": "instance",
+      "definition": "Обратный HTTP-прокси клиентского интерфейса.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I08",
+      "label": "Web-клиент JARV",
+      "type": "instance",
+      "definition": "Пользовательский интерфейс на React и TypeScript.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I09",
+      "label": "home/light/light_0000/state",
+      "type": "instance",
+      "definition": "Топик состояния выбранного устройства; подстановка его ID в известный шаблон.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I10",
+      "label": "home/light/light_0000/command",
+      "type": "instance",
+      "definition": "Топик команд выбранного устройства; подстановка его ID в известный шаблон.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "I11",
+      "label": "Домашняя точка доступа",
+      "type": "instance",
+      "definition": "Условный экземпляр точки доступа, к которой подключается контроллер.",
+      "source_ids": [
+        "A01",
+        "S03"
+      ]
+    },
+    {
+      "id": "Q01",
+      "label": "Проверка питания",
+      "type": "instance",
+      "definition": "Проверка штатного питания платы (V01, K01).",
+      "source_ids": [
+        "L01",
+        "S01"
+      ]
+    },
+    {
+      "id": "Q02",
+      "label": "Проверка загрузки",
+      "type": "instance",
+      "definition": "Проверка журнала загрузки и запуска приложения (V02, K02).",
+      "source_ids": [
+        "L01",
+        "S02"
+      ]
+    },
+    {
+      "id": "Q03",
+      "label": "Проверка Wi-Fi и IP",
+      "type": "instance",
+      "definition": "Проверка подключения к точке доступа и получения IP (V03, V04, K03).",
+      "source_ids": [
+        "L01",
+        "S03"
+      ]
+    },
+    {
+      "id": "Q04",
+      "label": "Проверка TCP MQTT",
+      "type": "instance",
+      "definition": "Проверка установки TCP-соединения с MQTT-портом (V06, K04).",
+      "source_ids": [
+        "L01",
+        "S04"
+      ]
+    },
+    {
+      "id": "Q05",
+      "label": "Проверка MQTT-доступа",
+      "type": "instance",
+      "definition": "Проверка результата MQTT CONNECT (V07, K05).",
+      "source_ids": [
+        "L01",
+        "S04"
+      ]
+    },
+    {
+      "id": "Q06",
+      "label": "Проверка топиков",
+      "type": "instance",
+      "definition": "Сверка темы публикации и подписки (V08, K06).",
+      "source_ids": [
+        "L01",
+        "S05"
+      ]
+    },
+    {
+      "id": "Q07",
+      "label": "Проверка телеметрии",
+      "type": "instance",
+      "definition": "Проверка получения свежего сообщения независимым подписчиком (V09, K06).",
+      "source_ids": [
+        "L01",
+        "S05"
+      ]
+    },
+    {
+      "id": "Q08",
+      "label": "Проверка API",
+      "type": "instance",
+      "definition": "Прямой разрешённый запрос к backend, минуя прокси (V10, K08).",
+      "source_ids": [
+        "L01",
+        "S08"
+      ]
+    },
+    {
+      "id": "Q09",
+      "label": "Проверка PostgreSQL",
+      "type": "instance",
+      "definition": "Проверка соединения и выполнения SELECT 1 (V11, K07).",
+      "source_ids": [
+        "L01",
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "id": "Q10",
+      "label": "Проверка интерфейса",
+      "type": "instance",
+      "definition": "Сравнение актуального состояния с клиентским отображением (V12, K09).",
+      "source_ids": [
+        "L01",
+        "S09"
+      ]
+    },
+    {
+      "id": "VAL01",
+      "label": "ESP32-C3",
+      "type": "value",
+      "definition": "Наименование микроконтроллера.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "VAL02",
+      "label": "Go",
+      "type": "value",
+      "definition": "Язык реализации серверного приложения.",
+      "source_ids": [
+        "J01"
+      ]
+    },
+    {
+      "id": "VAL03",
+      "label": "React + TypeScript",
+      "type": "value",
+      "definition": "Технологии клиентского приложения.",
+      "source_ids": [
+        "J01"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "subclass",
+      "label": "подкласс",
+      "domain": "class",
+      "range": "class",
+      "meaning": "Узкий класс входит в более общий класс.",
+      "inverse": "надкласс",
+      "properties": "Транзитивное, асимметричное; без циклов."
+    },
+    {
+      "id": "instance",
+      "label": "экземпляр",
+      "domain": "instance",
+      "range": "class",
+      "meaning": "Конкретный объект принадлежит названному классу.",
+      "inverse": "имеет экземпляр",
+      "properties": "Не симметричное; напрямую не транзитивное."
+    },
+    {
+      "id": "part_of",
+      "label": "часть",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Компонент входит в состав конкретной системы.",
+      "inverse": "содержит",
+      "properties": "Прямое включение; не симметричное, замыкание не вычисляется.",
+      "subject_classes": [
+        "C01"
+      ],
+      "object_classes": [
+        "C14"
+      ]
+    },
+    {
+      "id": "hosted_on",
+      "label": "размещён на",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Сервис исполняется на серверном узле.",
+      "inverse": "размещает",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C06"
+      ],
+      "object_classes": [
+        "C05"
+      ]
+    },
+    {
+      "id": "connects_to",
+      "label": "подключён к",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "В модели одно устройство подключается к точке доступа.",
+      "inverse": "принимает подключение",
+      "properties": "Направленное, не транзитивное; состояние в реальном времени не утверждается.",
+      "subject_classes": [
+        "C04"
+      ],
+      "object_classes": [
+        "C15"
+      ]
+    },
+    {
+      "id": "publishes_to",
+      "label": "публикует в",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Компонент публикует сообщения в топик.",
+      "inverse": "получает публикации от",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C04",
+        "C09"
+      ],
+      "object_classes": [
+        "C12"
+      ]
+    },
+    {
+      "id": "subscribes_to",
+      "label": "подписан на",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Компонент является подписчиком топика.",
+      "inverse": "имеет подписчика",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C04",
+        "C09"
+      ],
+      "object_classes": [
+        "C12"
+      ]
+    },
+    {
+      "id": "served_by",
+      "label": "обслуживается",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Топик относится к данному брокеру.",
+      "inverse": "обслуживает",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C12"
+      ],
+      "object_classes": [
+        "C08"
+      ]
+    },
+    {
+      "id": "calls",
+      "label": "обращается к",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Клиент или сервис делает запрос к другому компоненту.",
+      "inverse": "получает запрос от",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C07",
+        "C09"
+      ],
+      "object_classes": [
+        "C11",
+        "C10"
+      ]
+    },
+    {
+      "id": "proxies_to",
+      "label": "проксирует к",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "HTTP-прокси пересылает запросы backend.",
+      "inverse": "получает проксированный запрос от",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C11"
+      ],
+      "object_classes": [
+        "C09"
+      ]
+    },
+    {
+      "id": "checks",
+      "label": "проверяет",
+      "domain": "instance",
+      "range": "instance",
+      "meaning": "Процедура направлена на получение факта о компоненте или ресурсе.",
+      "inverse": "проверяется посредством",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C13"
+      ],
+      "object_classes": [
+        "C01",
+        "C12"
+      ]
+    },
+    {
+      "id": "technology",
+      "label": "использует технологию",
+      "domain": "instance",
+      "range": "value",
+      "meaning": "Объект характеризуется указанной технологией.",
+      "inverse": "технология используется в",
+      "properties": "Не симметричное, не транзитивное.",
+      "subject_classes": [
+        "C01"
+      ],
+      "object_classes": []
+    }
+  ],
+  "edges": [
+    {
+      "subject": "C02",
+      "relation": "subclass",
+      "object": "C01",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C03",
+      "relation": "subclass",
+      "object": "C01",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C04",
+      "relation": "subclass",
+      "object": "C02",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C05",
+      "relation": "subclass",
+      "object": "C02",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C06",
+      "relation": "subclass",
+      "object": "C03",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C07",
+      "relation": "subclass",
+      "object": "C03",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C08",
+      "relation": "subclass",
+      "object": "C06",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C09",
+      "relation": "subclass",
+      "object": "C06",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C10",
+      "relation": "subclass",
+      "object": "C06",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C11",
+      "relation": "subclass",
+      "object": "C06",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "C15",
+      "relation": "subclass",
+      "object": "C02",
+      "source_ids": [
+        "M01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I01",
+      "relation": "instance",
+      "object": "C14",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I02",
+      "relation": "instance",
+      "object": "C04",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I03",
+      "relation": "instance",
+      "object": "C05",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I04",
+      "relation": "instance",
+      "object": "C08",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I05",
+      "relation": "instance",
+      "object": "C09",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I06",
+      "relation": "instance",
+      "object": "C10",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I07",
+      "relation": "instance",
+      "object": "C11",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I08",
+      "relation": "instance",
+      "object": "C07",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I09",
+      "relation": "instance",
+      "object": "C12",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I10",
+      "relation": "instance",
+      "object": "C12",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I11",
+      "relation": "instance",
+      "object": "C15",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "Q01",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q02",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q03",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q04",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q05",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q06",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q07",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q08",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q09",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q10",
+      "relation": "instance",
+      "object": "C13",
+      "source_ids": [
+        "L01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I02",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I03",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I04",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I05",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I06",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I07",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I08",
+      "relation": "part_of",
+      "object": "I01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I04",
+      "relation": "hosted_on",
+      "object": "I03",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I05",
+      "relation": "hosted_on",
+      "object": "I03",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I06",
+      "relation": "hosted_on",
+      "object": "I03",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I07",
+      "relation": "hosted_on",
+      "object": "I03",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I02",
+      "relation": "connects_to",
+      "object": "I11",
+      "source_ids": [
+        "J01",
+        "S03",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I02",
+      "relation": "publishes_to",
+      "object": "I09",
+      "source_ids": [
+        "J01",
+        "S05"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I02",
+      "relation": "subscribes_to",
+      "object": "I10",
+      "source_ids": [
+        "J01",
+        "S05"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I05",
+      "relation": "subscribes_to",
+      "object": "I09",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I05",
+      "relation": "publishes_to",
+      "object": "I10",
+      "source_ids": [
+        "J01",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I09",
+      "relation": "served_by",
+      "object": "I04",
+      "source_ids": [
+        "J01",
+        "S04",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I10",
+      "relation": "served_by",
+      "object": "I04",
+      "source_ids": [
+        "J01",
+        "S04",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "I08",
+      "relation": "calls",
+      "object": "I07",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I07",
+      "relation": "proxies_to",
+      "object": "I05",
+      "source_ids": [
+        "J01",
+        "S09"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I05",
+      "relation": "calls",
+      "object": "I06",
+      "source_ids": [
+        "J01",
+        "S07"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q01",
+      "relation": "checks",
+      "object": "I02",
+      "source_ids": [
+        "L01",
+        "S01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q02",
+      "relation": "checks",
+      "object": "I02",
+      "source_ids": [
+        "L01",
+        "S02"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q03",
+      "relation": "checks",
+      "object": "I02",
+      "source_ids": [
+        "L01",
+        "S03"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q03",
+      "relation": "checks",
+      "object": "I11",
+      "source_ids": [
+        "L01",
+        "S03",
+        "A01"
+      ],
+      "assumption": true
+    },
+    {
+      "subject": "Q04",
+      "relation": "checks",
+      "object": "I04",
+      "source_ids": [
+        "L01",
+        "S04"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q05",
+      "relation": "checks",
+      "object": "I04",
+      "source_ids": [
+        "L01",
+        "S04"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q06",
+      "relation": "checks",
+      "object": "I09",
+      "source_ids": [
+        "L01",
+        "S05"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q06",
+      "relation": "checks",
+      "object": "I10",
+      "source_ids": [
+        "L01",
+        "S05"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q07",
+      "relation": "checks",
+      "object": "I09",
+      "source_ids": [
+        "L01",
+        "S05"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q08",
+      "relation": "checks",
+      "object": "I05",
+      "source_ids": [
+        "L01",
+        "S08"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q09",
+      "relation": "checks",
+      "object": "I06",
+      "source_ids": [
+        "L01",
+        "S06",
+        "S07"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "Q10",
+      "relation": "checks",
+      "object": "I08",
+      "source_ids": [
+        "L01",
+        "S09"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I02",
+      "relation": "technology",
+      "object": "VAL01",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I05",
+      "relation": "technology",
+      "object": "VAL02",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    },
+    {
+      "subject": "I08",
+      "relation": "technology",
+      "object": "VAL03",
+      "source_ids": [
+        "J01"
+      ],
+      "assumption": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "CQ01",
+      "question": "В какой топик публикует состояние контроллер light_0000?",
+      "query": {
+        "kind": "neighbors",
+        "node": "I02",
+        "relation": "publishes_to",
+        "direction": "out"
+      },
+      "expected": [
+        "I09"
+      ]
+    },
+    {
+      "id": "CQ02",
+      "question": "Какие надклассы имеет класс MQTT-брокер?",
+      "query": {
+        "kind": "ancestors",
+        "node": "C08"
+      },
+      "expected": [
+        "C06",
+        "C03",
+        "C01"
+      ]
+    },
+    {
+      "id": "CQ03",
+      "question": "Какие сервисы размещены на Orange Pi 5 в данной модели?",
+      "query": {
+        "kind": "neighbors",
+        "node": "I03",
+        "relation": "hosted_on",
+        "direction": "in"
+      },
+      "expected": [
+        "I04",
+        "I05",
+        "I06",
+        "I07"
+      ]
+    },
+    {
+      "id": "CQ04",
+      "question": "Какой направленный путь связывает Web-клиент с PostgreSQL?",
+      "query": {
+        "kind": "path",
+        "source": "I08",
+        "target": "I06"
+      },
+      "expected": [
+        [
+          "I08",
+          "calls",
+          "I07"
+        ],
+        [
+          "I07",
+          "proxies_to",
+          "I05"
+        ],
+        [
+          "I05",
+          "calls",
+          "I06"
+        ]
+      ]
+    },
+    {
+      "id": "CQ05",
+      "question": "Какие диагностические проверки относятся к MQTT-брокеру?",
+      "query": {
+        "kind": "neighbors",
+        "node": "I04",
+        "relation": "checks",
+        "direction": "in"
+      },
+      "expected": [
+        "Q04",
+        "Q05"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "question": "CQ01",
+      "expected": [
+        "I09"
+      ]
+    },
+    {
+      "id": "T02",
+      "question": "CQ02",
+      "expected": [
+        "C06",
+        "C03",
+        "C01"
+      ]
+    },
+    {
+      "id": "T03",
+      "question": "CQ03",
+      "expected": [
+        "I04",
+        "I05",
+        "I06",
+        "I07"
+      ]
+    },
+    {
+      "id": "T04",
+      "question": "CQ04",
+      "expected": [
+        [
+          "I08",
+          "calls",
+          "I07"
+        ],
+        [
+          "I07",
+          "proxies_to",
+          "I05"
+        ],
+        [
+          "I05",
+          "calls",
+          "I06"
+        ]
+      ]
+    },
+    {
+      "id": "T05",
+      "question": "CQ05",
+      "expected": [
+        "Q04",
+        "Q05"
+      ]
+    },
+    {
+      "id": "T06",
+      "description": "Потомки класса C06",
+      "query": {
+        "kind": "descendants",
+        "node": "C06"
+      },
+      "expected": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "T07",
+      "description": "Нет направленного пути от значения VAL01 к брокеру",
+      "query": {
+        "kind": "path",
+        "source": "VAL01",
+        "target": "I04"
+      },
+      "expected": null
+    },
+    {
+      "id": "T08",
+      "description": "Фильтрация по подписке не возвращает топик публикации состояния",
+      "query": {
+        "kind": "neighbors",
+        "node": "I02",
+        "relation": "subscribes_to",
+        "direction": "out"
+      },
+      "expected": [
+        "I10"
+      ]
+    }
+  ]
+}

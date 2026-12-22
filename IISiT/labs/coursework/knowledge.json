@@ -1,0 +1,1598 @@
+{
+  "version": "2.0",
+  "title": "JARV Expert",
+  "root": "Q00",
+  "categories": {
+    "H": "Оборудование",
+    "N": "Сеть",
+    "M": "MQTT",
+    "B": "Серверная часть",
+    "U": "Интерфейс"
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "Espressif Systems. ESP32-C3 Hardware Design Guidelines: Schematic Checklist",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html"
+    },
+    {
+      "id": 2,
+      "title": "Espressif Systems. esptool: Boot Mode Selection, ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html"
+    },
+    {
+      "id": 3,
+      "title": "Espressif Systems. ESP-IDF 5.1: Fatal Errors, ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/release-v5.1/esp32c3/api-guides/fatal-errors.html"
+    },
+    {
+      "id": 4,
+      "title": "Espressif Systems. ESP-IDF 5.1: GPIO & RTC GPIO, ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-reference/peripherals/gpio.html"
+    },
+    {
+      "id": 5,
+      "title": "Espressif Systems. ESP-IDF 5.1: Inter-Integrated Circuit (I2C), ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-reference/peripherals/i2c.html"
+    },
+    {
+      "id": 6,
+      "title": "Espressif Systems. ESP-IDF 5.1: LED Control (LEDC), ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-reference/peripherals/ledc.html"
+    },
+    {
+      "id": 7,
+      "title": "Espressif Systems. ESP-IDF 5.1: Wi-Fi Driver, ESP32-C3",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32c3/api-guides/wifi.html"
+    },
+    {
+      "id": 8,
+      "title": "Braden R. (ed.). Requirements for Internet Hosts: Communication Layers. RFC 1122. 1989",
+      "url": "https://www.rfc-editor.org/info/rfc1122/"
+    },
+    {
+      "id": 9,
+      "title": "Mockapetris P. Domain Names: Concepts and Facilities. RFC 1034. 1987",
+      "url": "https://www.rfc-editor.org/info/rfc1034/"
+    },
+    {
+      "id": 10,
+      "title": "OASIS. MQTT Version 5.0. OASIS Standard. 2019",
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html"
+    },
+    {
+      "id": 11,
+      "title": "Eclipse Mosquitto. mosquitto.conf man page",
+      "url": "https://mosquitto.org/man/mosquitto-conf-5.html"
+    },
+    {
+      "id": 12,
+      "title": "Eclipse Mosquitto. mosquitto_sub man page",
+      "url": "https://mosquitto.org/man/mosquitto_sub-1.html"
+    },
+    {
+      "id": 13,
+      "title": "Docker Inc. docker container inspect",
+      "url": "https://docs.docker.com/reference/cli/docker/container/inspect/"
+    },
+    {
+      "id": 14,
+      "title": "Docker Inc. docker container logs",
+      "url": "https://docs.docker.com/reference/cli/docker/container/logs/"
+    },
+    {
+      "id": 15,
+      "title": "Docker Inc. docker container stats",
+      "url": "https://docs.docker.com/reference/cli/docker/container/stats/"
+    },
+    {
+      "id": 16,
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16: pg_isready",
+      "url": "https://www.postgresql.org/docs/16/app-pg-isready.html"
+    },
+    {
+      "id": 17,
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16: psql",
+      "url": "https://www.postgresql.org/docs/16/app-psql.html"
+    },
+    {
+      "id": 18,
+      "title": "PostgreSQL Global Development Group. PostgreSQL 16: Client Authentication",
+      "url": "https://www.postgresql.org/docs/16/client-authentication.html"
+    },
+    {
+      "id": 19,
+      "title": "Go Authors. Diagnostics",
+      "url": "https://go.dev/doc/diagnostics"
+    },
+    {
+      "id": 20,
+      "title": "NGINX. Module ngx_http_proxy_module",
+      "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+    },
+    {
+      "id": 21,
+      "title": "NGINX. WebSocket proxying",
+      "url": "https://nginx.org/en/docs/http/websocket.html"
+    },
+    {
+      "id": 22,
+      "title": "MDN Web Docs. 401 Unauthorized",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401"
+    },
+    {
+      "id": 23,
+      "title": "MDN Web Docs. Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    },
+    {
+      "id": 24,
+      "title": "MDN Web Docs. WebSocket",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket"
+    },
+    {
+      "id": 25,
+      "title": "MDN Web Docs. Using the Fetch API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    {
+      "id": 26,
+      "title": "Poole D. L., Mackworth A. K. Artificial Intelligence: Foundations of Computational Agents. 3rd ed. Cambridge University Press, 2023. § 5.3",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch5.S3.html"
+    },
+    {
+      "id": 27,
+      "title": "Python Software Foundation. Python 3.11: http.server",
+      "url": "https://docs.python.org/3.11/library/http.server.html"
+    },
+    {
+      "id": 28,
+      "title": "Python Software Foundation. Python 3.11: json",
+      "url": "https://docs.python.org/3.11/library/json.html"
+    },
+    {
+      "id": 29,
+      "title": "Python Software Foundation. Python 3.11: unittest",
+      "url": "https://docs.python.org/3.11/library/unittest.html"
+    },
+    {
+      "id": 30,
+      "title": "СГТУ имени Гагарина Ю. А. Методические указания по выполнению курсовой работы по дисциплине ИИСиТ. Саратов, 2026. 15 с.",
+      "url": null
+    },
+    {
+      "id": 31,
+      "title": "Акутин А. С. Интеллектуальные информационные системы и технологии. Лекция 5. Экспертные системы. СГТУ, 2026. 43 слайда.",
+      "url": null
+    },
+    {
+      "id": 32,
+      "title": "Акутин А. С. Интеллектуальные информационные системы и технологии. Лекция 7. Фреймы и сценарии. СГТУ, 2026. 40 слайдов.",
+      "url": null
+    },
+    {
+      "id": 33,
+      "title": "Акутин А. С. Интеллектуальные информационные системы и технологии. Лабораторная работа 04. И/ИЛИ-граф. СГТУ, 2026. 3 с.",
+      "url": null
+    },
+    {
+      "id": 34,
+      "title": "Акутин А. С. Интеллектуальные информационные системы и технологии. Лабораторная работа 05. Система нечёткого вывода. СГТУ, 2026. 4 с.",
+      "url": null
+    },
+    {
+      "id": 35,
+      "title": "Акутин А. С. Интеллектуальные информационные системы и технологии. Лабораторная работа 06. Диалоговая система. СГТУ, 2026. 2 с.",
+      "url": null
+    },
+    {
+      "id": 36,
+      "title": "Большаков В. Описание архитектуры JARV, предоставленное при постановке задачи курсовой работы. 2026. Неопубликованные проектные сведения.",
+      "url": null
+    }
+  ],
+  "nodes": {
+    "Q00": {
+      "id": "Q00",
+      "kind": "question",
+      "text": "Какую подсистему требуется проверить?",
+      "check": "Выберите направление по наблюдаемому симптому. Если причина неясна, начните с оборудования и сети.",
+      "options": {
+        "H": "QH01",
+        "N": "QN01",
+        "M": "QM01",
+        "B": "QB01",
+        "U": "QU01"
+      },
+      "sources": [
+        36
+      ]
+    },
+    "QH01": {
+      "id": "QH01",
+      "kind": "question",
+      "text": "Подтверждено отклонение напряжения питания от требований платы?",
+      "check": "Сопоставить измерение низковольтной цепи под нагрузкой со спецификацией конкретной платы. Не вскрывать цепи сетевого напряжения. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH01",
+        "no": "QH02"
+      },
+      "sources": [
+        1
+      ],
+      "category": "H"
+    },
+    "DH01": {
+      "id": "DH01",
+      "kind": "diagnosis",
+      "text": "Нарушение питания",
+      "recommendation": "Проверить источник питания, допустимый ток и низковольтные соединения. Повторить измерение под нагрузкой.",
+      "sources": [
+        1
+      ],
+      "category": "H",
+      "evidence": "QH01"
+    },
+    "QH02": {
+      "id": "QH02",
+      "kind": "question",
+      "text": "UART-журнал показывает режим загрузчика вместо запуска приложения?",
+      "check": "Считать журнал старта и сопоставить обозначение режима с документацией ESP32-C3. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH02",
+        "no": "QH03"
+      },
+      "sources": [
+        2
+      ],
+      "category": "H"
+    },
+    "DH02": {
+      "id": "DH02",
+      "kind": "diagnosis",
+      "text": "Нештатный режим загрузки",
+      "recommendation": "Проверить состояние загрузочных выводов и процедуру сброса. Не перепрошивать устройство без проверки образа.",
+      "sources": [
+        2
+      ],
+      "category": "H",
+      "evidence": "QH02"
+    },
+    "QH03": {
+      "id": "QH03",
+      "kind": "question",
+      "text": "Журнал фиксирует повторяющиеся аварийные сбросы или watchdog?",
+      "check": "Сопоставить причину сброса и повторяемость записи с журналом; brownout требует повторной проверки питания. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH03",
+        "no": "QH04"
+      },
+      "sources": [
+        3
+      ],
+      "category": "H"
+    },
+    "DH03": {
+      "id": "DH03",
+      "kind": "diagnosis",
+      "text": "Циклические перезапуски",
+      "recommendation": "Сохранить журнал и стек ошибки, проверить питание и зависающие задачи. Уточнить причину сброса до изменения прошивки.",
+      "sources": [
+        3
+      ],
+      "category": "H",
+      "evidence": "QH03"
+    },
+    "QH04": {
+      "id": "QH04",
+      "kind": "question",
+      "text": "Подтверждён отказ обмена с локальным датчиком при штатном запуске?",
+      "check": "Проверить применимый интерфейс, например I2C: адрес, линии и ответ датчика. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH04",
+        "no": "QH05",
+        "na": "QH05"
+      },
+      "sources": [
+        4,
+        5
+      ],
+      "category": "H"
+    },
+    "DH04": {
+      "id": "DH04",
+      "kind": "diagnosis",
+      "text": "Ошибка связи с датчиком",
+      "recommendation": "Сверить конфигурацию интерфейса и распиновку со спецификацией датчика. Проверять соединения при отключённом питании.",
+      "sources": [
+        4,
+        5
+      ],
+      "category": "H",
+      "evidence": "QH04"
+    },
+    "QH05": {
+      "id": "QH05",
+      "kind": "question",
+      "text": "Измерение подтверждает неверный управляющий сигнал исполнительного устройства?",
+      "check": "Для PWM сопоставить частоту и длительность импульса с паспортом привода. Для другого интерфейса использовать его спецификацию. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH05",
+        "no": "QH06",
+        "na": "QH06"
+      },
+      "sources": [
+        4,
+        6
+      ],
+      "category": "H"
+    },
+    "DH05": {
+      "id": "DH05",
+      "kind": "diagnosis",
+      "text": "Ошибка управления приводом",
+      "recommendation": "Проверить настройки канала и назначение GPIO; не подавать сигнал на привод до проверки безопасного состояния.",
+      "sources": [
+        4,
+        6
+      ],
+      "category": "H",
+      "evidence": "QH05"
+    },
+    "QH06": {
+      "id": "QH06",
+      "kind": "question",
+      "text": "Локальный тест камеры подтверждает отсутствие кадров при доступном интерфейсе?",
+      "check": "Выполнить штатный тест получения кадров непосредственно у источника, если устройство является камерой. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DH06",
+        "no": "ZH",
+        "na": "ZH"
+      },
+      "sources": [
+        36
+      ],
+      "category": "H"
+    },
+    "DH06": {
+      "id": "DH06",
+      "kind": "diagnosis",
+      "text": "Недоступность источника видеоданных",
+      "recommendation": "Проверить питание камеры, интерфейс и журнал драйвера или сервиса захвата. Тип камеры и интерфейс уточнить по паспорту.",
+      "sources": [
+        36
+      ],
+      "category": "H",
+      "evidence": "QH06"
+    },
+    "ZH": {
+      "id": "ZH",
+      "kind": "clear",
+      "text": "Нет подтверждённой гипотезы в выбранной ветви",
+      "recommendation": "Проверить другое направление или уточнить признаки. Отрицательный результат не доказывает исправность всей системы.",
+      "category": "H",
+      "sources": []
+    },
+    "QN01": {
+      "id": "QN01",
+      "kind": "question",
+      "text": "Журнал Wi-Fi содержит явный отказ аутентификации в заданной сети?",
+      "check": "Проверить код события подключения, SSID и режим защиты; тайм-аут не считать отказом аутентификации. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DN01",
+        "no": "QN02"
+      },
+      "sources": [
+        7
+      ],
+      "category": "N"
+    },
+    "DN01": {
+      "id": "DN01",
+      "kind": "diagnosis",
+      "text": "Отказ Wi-Fi-аутентификации",
+      "recommendation": "Сверить настройки SSID, режим защиты и учётные данные без их передачи в экспертную систему.",
+      "sources": [
+        7
+      ],
+      "category": "N",
+      "evidence": "QN01"
+    },
+    "QN02": {
+      "id": "QN02",
+      "kind": "question",
+      "text": "Измерения RSSI и повторные разрывы подтверждают слабый или нестабильный сигнал?",
+      "check": "Оценить RSSI по требованиям конкретной установки и сопоставить с разрывами связи. Универсальный порог не задаётся. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DN02",
+        "no": "QN03"
+      },
+      "sources": [
+        7
+      ],
+      "category": "N"
+    },
+    "DN02": {
+      "id": "DN02",
+      "kind": "diagnosis",
+      "text": "Нестабильный радиоканал",
+      "recommendation": "Проверить размещение точки доступа, помехи и устойчивость связи при повторном измерении.",
+      "sources": [
+        7
+      ],
+      "category": "N",
+      "evidence": "QN02"
+    },
+    "QN03": {
+      "id": "QN03",
+      "kind": "question",
+      "text": "При подтверждённой ассоциации не получены корректные параметры IP?",
+      "check": "Проверить событие получения IP, настройки DHCP или статического адреса. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DN03",
+        "no": "QN04"
+      },
+      "sources": [
+        7,
+        8
+      ],
+      "category": "N"
+    },
+    "DN03": {
+      "id": "DN03",
+      "kind": "diagnosis",
+      "text": "Ошибка получения IP",
+      "recommendation": "Проверить DHCP и назначение адреса, маску и шлюз; исключить конфликт адресов.",
+      "sources": [
+        7,
+        8
+      ],
+      "category": "N",
+      "evidence": "QN03"
+    },
+    "QN04": {
+      "id": "QN04",
+      "kind": "question",
+      "text": "Проверка таблицы маршрутов подтверждает отсутствие или неверный маршрут к серверу?",
+      "check": "Сопоставить адрес назначения, шлюз и маршрут; один неуспешный ping недостаточен. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DN04",
+        "no": "QN05"
+      },
+      "sources": [
+        8
+      ],
+      "category": "N"
+    },
+    "DN04": {
+      "id": "DN04",
+      "kind": "diagnosis",
+      "text": "Нарушение маршрутизации",
+      "recommendation": "Исправить маршрут или параметры шлюза в согласованной конфигурации. Повторить проверку доступности.",
+      "sources": [
+        8
+      ],
+      "category": "N",
+      "evidence": "QN04"
+    },
+    "QN05": {
+      "id": "QN05",
+      "kind": "question",
+      "text": "Имя сервера не разрешается или разрешается неверно при доступном IP-адресе?",
+      "check": "Сопоставить результат разрешения имени и ожидаемый адрес; проверить доступность IP отдельно. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DN05",
+        "no": "ZN",
+        "na": "ZN"
+      },
+      "sources": [
+        9
+      ],
+      "category": "N"
+    },
+    "DN05": {
+      "id": "DN05",
+      "kind": "diagnosis",
+      "text": "Ошибка разрешения DNS",
+      "recommendation": "Проверить адрес DNS-сервера, запись имени и настройки резолвера.",
+      "sources": [
+        9
+      ],
+      "category": "N",
+      "evidence": "QN05"
+    },
+    "ZN": {
+      "id": "ZN",
+      "kind": "clear",
+      "text": "Нет подтверждённой гипотезы в выбранной ветви",
+      "recommendation": "Проверить другое направление или уточнить признаки. Отрицательный результат не доказывает исправность всей системы.",
+      "category": "N",
+      "sources": []
+    },
+    "QM01": {
+      "id": "QM01",
+      "kind": "question",
+      "text": "На сервере подтверждено отсутствие ожидаемого слушателя MQTT?",
+      "check": "Проверить состояние брокера и настроенный listener на сервере, а не только TCP-тест клиента. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DM01",
+        "no": "QM02"
+      },
+      "sources": [
+        11
+      ],
+      "category": "M"
+    },
+    "DM01": {
+      "id": "DM01",
+      "kind": "diagnosis",
+      "text": "Недоступность слушателя MQTT",
+      "recommendation": "Проверить запуск брокера, журнал и конфигурацию listener, затем повторить разрешённый TCP-тест.",
+      "sources": [
+        11
+      ],
+      "category": "M",
+      "evidence": "QM01"
+    },
+    "QM02": {
+      "id": "QM02",
+      "kind": "question",
+      "text": "При установленном TCP получен явный отказ CONNECT по учётным данным?",
+      "check": "Проверить CONNACK и журнал брокера. В MQTT 5 код 0x86 означает Bad User Name or Password; тайм-аут не является таким отказом. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DM02",
+        "no": "QM03"
+      },
+      "sources": [
+        10,
+        11
+      ],
+      "category": "M"
+    },
+    "DM02": {
+      "id": "DM02",
+      "kind": "diagnosis",
+      "text": "Отказ MQTT-аутентификации",
+      "recommendation": "Сверить имя пользователя, способ аутентификации и настройки клиента/брокера. Не отключать аутентификацию.",
+      "sources": [
+        10,
+        11
+      ],
+      "category": "M",
+      "evidence": "QM02"
+    },
+    "QM03": {
+      "id": "QM03",
+      "kind": "question",
+      "text": "При принятом CONNECT журнал или ответ операции подтверждает отказ ACL?",
+      "check": "Проверить право публикации или подписки на конкретную тему. Для MQTT 5 проверить причину ответа, если она доступна. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DM03",
+        "no": "QM04"
+      },
+      "sources": [
+        10,
+        11
+      ],
+      "category": "M"
+    },
+    "DM03": {
+      "id": "DM03",
+      "kind": "diagnosis",
+      "text": "Отказ прав доступа MQTT",
+      "recommendation": "Проверить ACL или правила плагина авторизации для конкретного клиента и топика. Не расширять права без необходимости.",
+      "sources": [
+        10,
+        11
+      ],
+      "category": "M",
+      "evidence": "QM03"
+    },
+    "QM04": {
+      "id": "QM04",
+      "kind": "question",
+      "text": "Фактическая тема публикации не соответствует ожидаемому фильтру подписки?",
+      "check": "Сопоставить тему и фильтр, включая регистр, уровни и wildcard. Использовать свежее тестовое сообщение. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DM04",
+        "no": "QM05"
+      },
+      "sources": [
+        10,
+        12,
+        36
+      ],
+      "category": "M"
+    },
+    "DM04": {
+      "id": "DM04",
+      "kind": "diagnosis",
+      "text": "Несовпадение MQTT-топика",
+      "recommendation": "Привести настройки темы публикации и фильтра подписки к согласованной схеме JARV.",
+      "sources": [
+        10,
+        12,
+        36
+      ],
+      "category": "M",
+      "evidence": "QM04"
+    },
+    "QM05": {
+      "id": "QM05",
+      "kind": "question",
+      "text": "Журнал подтверждает вытеснение сессии другим клиентом с тем же Client ID?",
+      "check": "Проверить идентификаторы клиентов и события разрыва. В MQTT 5 возможен код 0x8E Session taken over. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DM05",
+        "no": "ZM"
+      },
+      "sources": [
+        10
+      ],
+      "category": "M"
+    },
+    "DM05": {
+      "id": "DM05",
+      "kind": "diagnosis",
+      "text": "Конфликт Client ID",
+      "recommendation": "Назначить уникальные Client ID и проверить повторное подключение каждого клиента.",
+      "sources": [
+        10
+      ],
+      "category": "M",
+      "evidence": "QM05"
+    },
+    "ZM": {
+      "id": "ZM",
+      "kind": "clear",
+      "text": "Нет подтверждённой гипотезы в выбранной ветви",
+      "recommendation": "Проверить другое направление или уточнить признаки. Отрицательный результат не доказывает исправность всей системы.",
+      "category": "M",
+      "sources": []
+    },
+    "QB01": {
+      "id": "QB01",
+      "kind": "question",
+      "text": "Проверка состояния подтверждает остановку ожидаемого контейнера backend?",
+      "check": "Проверить State и ExitCode через docker inspect, если backend развёрнут в Docker. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DB01",
+        "no": "QB02"
+      },
+      "sources": [
+        13,
+        14
+      ],
+      "category": "B"
+    },
+    "DB01": {
+      "id": "DB01",
+      "kind": "diagnosis",
+      "text": "Backend-контейнер остановлен",
+      "recommendation": "Изучить журнал и причину завершения. Восстановить сервис после устранения причины, не удаляя данные.",
+      "sources": [
+        13,
+        14
+      ],
+      "category": "B",
+      "evidence": "QB01"
+    },
+    "QB02": {
+      "id": "QB02",
+      "kind": "question",
+      "text": "Журнал запуска указывает на отсутствующую или некорректную обязательную настройку?",
+      "check": "Сопоставить сообщение приложения с конфигурацией среды. Не выводить секреты в отчёт. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DB02",
+        "no": "QB03"
+      },
+      "sources": [
+        14,
+        36
+      ],
+      "category": "B"
+    },
+    "DB02": {
+      "id": "DB02",
+      "kind": "diagnosis",
+      "text": "Ошибка конфигурации backend",
+      "recommendation": "Исправить только подтверждённый параметр, проверить конфигурацию и штатный запуск.",
+      "sources": [
+        14,
+        36
+      ],
+      "category": "B",
+      "evidence": "QB02"
+    },
+    "QB03": {
+      "id": "QB03",
+      "kind": "question",
+      "text": "Из окружения backend не выполняется SELECT 1 с его разрешёнными параметрами подключения?",
+      "check": "Проверить pg_isready отдельно от подключения с нужной ролью; выполнить SELECT 1 в нужной БД. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DB03",
+        "no": "QB04"
+      },
+      "sources": [
+        16,
+        17,
+        18
+      ],
+      "category": "B"
+    },
+    "DB03": {
+      "id": "DB03",
+      "kind": "diagnosis",
+      "text": "Ошибка подключения к PostgreSQL",
+      "recommendation": "Различить недоступность сервера и отказ аутентификации по сообщению psql. Проверить адрес, БД и правила доступа.",
+      "sources": [
+        16,
+        17,
+        18
+      ],
+      "category": "B",
+      "evidence": "QB03"
+    },
+    "QB04": {
+      "id": "QB04",
+      "kind": "question",
+      "text": "Метрики и журнал подтверждают исчерпание ресурса или OOM в момент сбоя?",
+      "check": "Сопоставить docker stats и состояние OOMKilled либо иной подтверждённый лимит с временем ошибки. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DB04",
+        "no": "QB05"
+      },
+      "sources": [
+        13,
+        15,
+        19
+      ],
+      "category": "B"
+    },
+    "DB04": {
+      "id": "DB04",
+      "kind": "diagnosis",
+      "text": "Исчерпание ресурсов",
+      "recommendation": "Определить ограничивающий ресурс, проверить лимиты контейнера и профиль нагрузки. Не увеличивать лимиты вслепую.",
+      "sources": [
+        13,
+        15,
+        19
+      ],
+      "category": "B",
+      "evidence": "QB04"
+    },
+    "QB05": {
+      "id": "QB05",
+      "kind": "question",
+      "text": "Прямой разрешённый запрос к backend даёт ошибку при доступной БД и запущенном процессе?",
+      "check": "Проверить результат напрямую, минуя Nginx; сопоставить HTTP-ответ с журналом backend. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DB05",
+        "no": "ZB"
+      },
+      "sources": [
+        14,
+        19,
+        36
+      ],
+      "category": "B"
+    },
+    "DB05": {
+      "id": "DB05",
+      "kind": "diagnosis",
+      "text": "Ошибка прямого API",
+      "recommendation": "Локализовать обработчик запроса по журналу и воспроизводимому тесту, проверить контракт API.",
+      "sources": [
+        14,
+        19,
+        36
+      ],
+      "category": "B",
+      "evidence": "QB05"
+    },
+    "ZB": {
+      "id": "ZB",
+      "kind": "clear",
+      "text": "Нет подтверждённой гипотезы в выбранной ветви",
+      "recommendation": "Проверить другое направление или уточнить признаки. Отрицательный результат не доказывает исправность всей системы.",
+      "category": "B",
+      "sources": []
+    },
+    "QU01": {
+      "id": "QU01",
+      "kind": "question",
+      "text": "Прямой API работает, но эквивалентный запрос через Nginx завершается ошибкой прокси?",
+      "check": "Сравнить одинаковые запросы с одинаковыми параметрами и правами; изучить журнал Nginx. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DU01",
+        "no": "QU02"
+      },
+      "sources": [
+        20
+      ],
+      "category": "U"
+    },
+    "DU01": {
+      "id": "DU01",
+      "kind": "diagnosis",
+      "text": "Ошибка проксирования Nginx",
+      "recommendation": "Проверить upstream, proxy_pass и маршрут запроса, не отключая проверку доступа.",
+      "sources": [
+        20
+      ],
+      "category": "U",
+      "evidence": "QU01"
+    },
+    "QU02": {
+      "id": "QU02",
+      "kind": "question",
+      "text": "Запрос через клиент получает 401 при доступном API?",
+      "check": "Проверить код ответа и наличие корректного механизма аутентификации. 403 не считать 401. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DU02",
+        "no": "QU03"
+      },
+      "sources": [
+        22
+      ],
+      "category": "U"
+    },
+    "DU02": {
+      "id": "DU02",
+      "kind": "diagnosis",
+      "text": "Отказ HTTP-аутентификации",
+      "recommendation": "Проверить срок действия сессии, передачу заголовка авторизации и конфигурацию клиента.",
+      "sources": [
+        22
+      ],
+      "category": "U",
+      "evidence": "QU02"
+    },
+    "QU03": {
+      "id": "QU03",
+      "kind": "question",
+      "text": "Браузер явно блокирует чтение ответа из-за политики CORS?",
+      "check": "Проверить консоль браузера, Origin, ответ на preflight и разрешённые заголовки. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DU03",
+        "no": "QU04"
+      },
+      "sources": [
+        23
+      ],
+      "category": "U"
+    },
+    "DU03": {
+      "id": "DU03",
+      "kind": "diagnosis",
+      "text": "Ошибка CORS",
+      "recommendation": "Настроить разрешённые источники и заголовки для конкретного клиента, не разрешать произвольные origins с credentials.",
+      "sources": [
+        23
+      ],
+      "category": "U",
+      "evidence": "QU03"
+    },
+    "QU04": {
+      "id": "QU04",
+      "kind": "question",
+      "text": "Подтверждено нарушение установления или поддержания требуемого WebSocket-соединения?",
+      "check": "Проверить handshake и события close/error; при проксировании сверить Upgrade и Connection. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DU04",
+        "no": "QU05",
+        "na": "QU05"
+      },
+      "sources": [
+        21,
+        24
+      ],
+      "category": "U"
+    },
+    "DU04": {
+      "id": "DU04",
+      "kind": "diagnosis",
+      "text": "Нарушение WebSocket",
+      "recommendation": "Проверить маршрут WebSocket, настройки прокси и обработку повторного соединения.",
+      "sources": [
+        21,
+        24
+      ],
+      "category": "U",
+      "evidence": "QU04"
+    },
+    "QU05": {
+      "id": "QU05",
+      "kind": "question",
+      "text": "Клиент получает корректные свежие данные, но отображает несовпадающее состояние?",
+      "check": "Сравнить ответ API или событие с видимым состоянием одного устройства в тот же момент. Если предпосылки проверки не установлены, выберите «Неизвестно».",
+      "options": {
+        "yes": "DU05",
+        "no": "ZU"
+      },
+      "sources": [
+        25,
+        36
+      ],
+      "category": "U"
+    },
+    "DU05": {
+      "id": "DU05",
+      "kind": "diagnosis",
+      "text": "Ошибка отображения состояния",
+      "recommendation": "Проверить обработчик ответа, обновление состояния и идентификаторы устройств. Воспроизвести дефект на тестовом объекте.",
+      "sources": [
+        25,
+        36
+      ],
+      "category": "U",
+      "evidence": "QU05"
+    },
+    "ZU": {
+      "id": "ZU",
+      "kind": "clear",
+      "text": "Нет подтверждённой гипотезы в выбранной ветви",
+      "recommendation": "Проверить другое направление или уточнить признаки. Отрицательный результат не доказывает исправность всей системы.",
+      "category": "U",
+      "sources": []
+    }
+  },
+  "rules": [
+    {
+      "id": "P-H00",
+      "node": "Q00",
+      "answer": "H",
+      "target": "QH01"
+    },
+    {
+      "id": "P-H01-YES",
+      "node": "QH01",
+      "answer": "yes",
+      "target": "DH01"
+    },
+    {
+      "id": "P-H01-NO",
+      "node": "QH01",
+      "answer": "no",
+      "target": "QH02"
+    },
+    {
+      "id": "P-H02-YES",
+      "node": "QH02",
+      "answer": "yes",
+      "target": "DH02"
+    },
+    {
+      "id": "P-H02-NO",
+      "node": "QH02",
+      "answer": "no",
+      "target": "QH03"
+    },
+    {
+      "id": "P-H03-YES",
+      "node": "QH03",
+      "answer": "yes",
+      "target": "DH03"
+    },
+    {
+      "id": "P-H03-NO",
+      "node": "QH03",
+      "answer": "no",
+      "target": "QH04"
+    },
+    {
+      "id": "P-H04-YES",
+      "node": "QH04",
+      "answer": "yes",
+      "target": "DH04"
+    },
+    {
+      "id": "P-H04-NO",
+      "node": "QH04",
+      "answer": "no",
+      "target": "QH05"
+    },
+    {
+      "id": "P-H04-NA",
+      "node": "QH04",
+      "answer": "na",
+      "target": "QH05"
+    },
+    {
+      "id": "P-H05-YES",
+      "node": "QH05",
+      "answer": "yes",
+      "target": "DH05"
+    },
+    {
+      "id": "P-H05-NO",
+      "node": "QH05",
+      "answer": "no",
+      "target": "QH06"
+    },
+    {
+      "id": "P-H05-NA",
+      "node": "QH05",
+      "answer": "na",
+      "target": "QH06"
+    },
+    {
+      "id": "P-H06-YES",
+      "node": "QH06",
+      "answer": "yes",
+      "target": "DH06"
+    },
+    {
+      "id": "P-H06-NO",
+      "node": "QH06",
+      "answer": "no",
+      "target": "ZH"
+    },
+    {
+      "id": "P-H06-NA",
+      "node": "QH06",
+      "answer": "na",
+      "target": "ZH"
+    },
+    {
+      "id": "P-N00",
+      "node": "Q00",
+      "answer": "N",
+      "target": "QN01"
+    },
+    {
+      "id": "P-N01-YES",
+      "node": "QN01",
+      "answer": "yes",
+      "target": "DN01"
+    },
+    {
+      "id": "P-N01-NO",
+      "node": "QN01",
+      "answer": "no",
+      "target": "QN02"
+    },
+    {
+      "id": "P-N02-YES",
+      "node": "QN02",
+      "answer": "yes",
+      "target": "DN02"
+    },
+    {
+      "id": "P-N02-NO",
+      "node": "QN02",
+      "answer": "no",
+      "target": "QN03"
+    },
+    {
+      "id": "P-N03-YES",
+      "node": "QN03",
+      "answer": "yes",
+      "target": "DN03"
+    },
+    {
+      "id": "P-N03-NO",
+      "node": "QN03",
+      "answer": "no",
+      "target": "QN04"
+    },
+    {
+      "id": "P-N04-YES",
+      "node": "QN04",
+      "answer": "yes",
+      "target": "DN04"
+    },
+    {
+      "id": "P-N04-NO",
+      "node": "QN04",
+      "answer": "no",
+      "target": "QN05"
+    },
+    {
+      "id": "P-N05-YES",
+      "node": "QN05",
+      "answer": "yes",
+      "target": "DN05"
+    },
+    {
+      "id": "P-N05-NO",
+      "node": "QN05",
+      "answer": "no",
+      "target": "ZN"
+    },
+    {
+      "id": "P-N05-NA",
+      "node": "QN05",
+      "answer": "na",
+      "target": "ZN"
+    },
+    {
+      "id": "P-M00",
+      "node": "Q00",
+      "answer": "M",
+      "target": "QM01"
+    },
+    {
+      "id": "P-M01-YES",
+      "node": "QM01",
+      "answer": "yes",
+      "target": "DM01"
+    },
+    {
+      "id": "P-M01-NO",
+      "node": "QM01",
+      "answer": "no",
+      "target": "QM02"
+    },
+    {
+      "id": "P-M02-YES",
+      "node": "QM02",
+      "answer": "yes",
+      "target": "DM02"
+    },
+    {
+      "id": "P-M02-NO",
+      "node": "QM02",
+      "answer": "no",
+      "target": "QM03"
+    },
+    {
+      "id": "P-M03-YES",
+      "node": "QM03",
+      "answer": "yes",
+      "target": "DM03"
+    },
+    {
+      "id": "P-M03-NO",
+      "node": "QM03",
+      "answer": "no",
+      "target": "QM04"
+    },
+    {
+      "id": "P-M04-YES",
+      "node": "QM04",
+      "answer": "yes",
+      "target": "DM04"
+    },
+    {
+      "id": "P-M04-NO",
+      "node": "QM04",
+      "answer": "no",
+      "target": "QM05"
+    },
+    {
+      "id": "P-M05-YES",
+      "node": "QM05",
+      "answer": "yes",
+      "target": "DM05"
+    },
+    {
+      "id": "P-M05-NO",
+      "node": "QM05",
+      "answer": "no",
+      "target": "ZM"
+    },
+    {
+      "id": "P-B00",
+      "node": "Q00",
+      "answer": "B",
+      "target": "QB01"
+    },
+    {
+      "id": "P-B01-YES",
+      "node": "QB01",
+      "answer": "yes",
+      "target": "DB01"
+    },
+    {
+      "id": "P-B01-NO",
+      "node": "QB01",
+      "answer": "no",
+      "target": "QB02"
+    },
+    {
+      "id": "P-B02-YES",
+      "node": "QB02",
+      "answer": "yes",
+      "target": "DB02"
+    },
+    {
+      "id": "P-B02-NO",
+      "node": "QB02",
+      "answer": "no",
+      "target": "QB03"
+    },
+    {
+      "id": "P-B03-YES",
+      "node": "QB03",
+      "answer": "yes",
+      "target": "DB03"
+    },
+    {
+      "id": "P-B03-NO",
+      "node": "QB03",
+      "answer": "no",
+      "target": "QB04"
+    },
+    {
+      "id": "P-B04-YES",
+      "node": "QB04",
+      "answer": "yes",
+      "target": "DB04"
+    },
+    {
+      "id": "P-B04-NO",
+      "node": "QB04",
+      "answer": "no",
+      "target": "QB05"
+    },
+    {
+      "id": "P-B05-YES",
+      "node": "QB05",
+      "answer": "yes",
+      "target": "DB05"
+    },
+    {
+      "id": "P-B05-NO",
+      "node": "QB05",
+      "answer": "no",
+      "target": "ZB"
+    },
+    {
+      "id": "P-U00",
+      "node": "Q00",
+      "answer": "U",
+      "target": "QU01"
+    },
+    {
+      "id": "P-U01-YES",
+      "node": "QU01",
+      "answer": "yes",
+      "target": "DU01"
+    },
+    {
+      "id": "P-U01-NO",
+      "node": "QU01",
+      "answer": "no",
+      "target": "QU02"
+    },
+    {
+      "id": "P-U02-YES",
+      "node": "QU02",
+      "answer": "yes",
+      "target": "DU02"
+    },
+    {
+      "id": "P-U02-NO",
+      "node": "QU02",
+      "answer": "no",
+      "target": "QU03"
+    },
+    {
+      "id": "P-U03-YES",
+      "node": "QU03",
+      "answer": "yes",
+      "target": "DU03"
+    },
+    {
+      "id": "P-U03-NO",
+      "node": "QU03",
+      "answer": "no",
+      "target": "QU04"
+    },
+    {
+      "id": "P-U04-YES",
+      "node": "QU04",
+      "answer": "yes",
+      "target": "DU04"
+    },
+    {
+      "id": "P-U04-NO",
+      "node": "QU04",
+      "answer": "no",
+      "target": "QU05"
+    },
+    {
+      "id": "P-U04-NA",
+      "node": "QU04",
+      "answer": "na",
+      "target": "QU05"
+    },
+    {
+      "id": "P-U05-YES",
+      "node": "QU05",
+      "answer": "yes",
+      "target": "DU05"
+    },
+    {
+      "id": "P-U05-NO",
+      "node": "QU05",
+      "answer": "no",
+      "target": "ZU"
+    }
+  ],
+  "meta_rules": [
+    {
+      "id": "M01",
+      "condition": "Текущий вопрос; ответ unknown",
+      "action": "Приостановить вывод, показать способ проверки, сохранить путь."
+    },
+    {
+      "id": "M02",
+      "condition": "Изменение ранее введённого ответа",
+      "action": "Отбросить последующие ответы и повторить вывод."
+    },
+    {
+      "id": "M03",
+      "condition": "Достигнут конечный узел Z",
+      "action": "Сообщить об отсутствии подтверждённой гипотезы, не объявлять систему исправной."
+    }
+  ],
+  "frames": [
+    {
+      "id": "F00",
+      "name": "Компонент JARV",
+      "parent": null,
+      "slots": {
+        "идентификатор": "строка, обязательный",
+        "тип": "класс компонента",
+        "наблюдение": "yes / no / unknown / na (если разрешено)",
+        "источник": "результат проверки",
+        "время": "текущий сеанс"
+      }
+    },
+    {
+      "id": "FH",
+      "name": "Оборудование",
+      "parent": "F00",
+      "slots": {
+        "компоненты": "ESP32-C3, датчики, камеры, исполнительные устройства",
+        "признаки": [
+          "QH01",
+          "QH02",
+          "QH03",
+          "QH04",
+          "QH05",
+          "QH06"
+        ],
+        "рекомендации": [
+          "DH01",
+          "DH02",
+          "DH03",
+          "DH04",
+          "DH05",
+          "DH06"
+        ]
+      }
+    },
+    {
+      "id": "FN",
+      "name": "Сеть",
+      "parent": "F00",
+      "slots": {
+        "компоненты": "Wi-Fi, DHCP/IP, маршрутизация, DNS",
+        "признаки": [
+          "QN01",
+          "QN02",
+          "QN03",
+          "QN04",
+          "QN05"
+        ],
+        "рекомендации": [
+          "DN01",
+          "DN02",
+          "DN03",
+          "DN04",
+          "DN05"
+        ]
+      }
+    },
+    {
+      "id": "FM",
+      "name": "MQTT",
+      "parent": "F00",
+      "slots": {
+        "компоненты": "Брокер, соединение, авторизация, топики",
+        "признаки": [
+          "QM01",
+          "QM02",
+          "QM03",
+          "QM04",
+          "QM05"
+        ],
+        "рекомендации": [
+          "DM01",
+          "DM02",
+          "DM03",
+          "DM04",
+          "DM05"
+        ]
+      }
+    },
+    {
+      "id": "FB",
+      "name": "Серверная часть",
+      "parent": "F00",
+      "slots": {
+        "компоненты": "Go backend, Docker, PostgreSQL",
+        "признаки": [
+          "QB01",
+          "QB02",
+          "QB03",
+          "QB04",
+          "QB05"
+        ],
+        "рекомендации": [
+          "DB01",
+          "DB02",
+          "DB03",
+          "DB04",
+          "DB05"
+        ]
+      }
+    },
+    {
+      "id": "FU",
+      "name": "Интерфейс",
+      "parent": "F00",
+      "slots": {
+        "компоненты": "Nginx, HTTP API, WebSocket, веб-клиент",
+        "признаки": [
+          "QU01",
+          "QU02",
+          "QU03",
+          "QU04",
+          "QU05"
+        ],
+        "рекомендации": [
+          "DU01",
+          "DU02",
+          "DU03",
+          "DU04",
+          "DU05"
+        ]
+      }
+    },
+    {
+      "id": "I-H1",
+      "name": "Контроллер ESP32-C3",
+      "parent": "FH",
+      "slots": {
+        "роль": "логический узел",
+        "питание": "по паспорту платы",
+        "интерфейсы": "Wi-Fi; GPIO; I2C/PWM при наличии",
+        "проверки": "QH01, QH02, QH03"
+      }
+    },
+    {
+      "id": "I-H2",
+      "name": "Датчик",
+      "parent": "FH",
+      "slots": {
+        "роль": "измерение",
+        "интерфейс": "уточняется по паспорту",
+        "проверки": "QH04"
+      }
+    },
+    {
+      "id": "I-H3",
+      "name": "Исполнительное устройство",
+      "parent": "FH",
+      "slots": {
+        "роль": "выполнение команды",
+        "интерфейс": "GPIO/PWM при применимости",
+        "проверки": "QH05"
+      }
+    },
+    {
+      "id": "I-H4",
+      "name": "Камера",
+      "parent": "FH",
+      "slots": {
+        "роль": "получение кадров",
+        "интерфейс": "уточняется",
+        "проверки": "QH06"
+      }
+    },
+    {
+      "id": "I-N1",
+      "name": "Точка доступа",
+      "parent": "FN",
+      "slots": {
+        "роль": "подключение Wi-Fi",
+        "SSID": "из конфигурации, не хранится",
+        "проверки": "QN01, QN02"
+      }
+    },
+    {
+      "id": "I-N2",
+      "name": "IP-конфигурация",
+      "parent": "FN",
+      "slots": {
+        "адрес": "из текущего сеанса",
+        "маска/шлюз": "из текущего сеанса",
+        "проверки": "QN03, QN04"
+      }
+    },
+    {
+      "id": "I-N3",
+      "name": "DNS-резолвер",
+      "parent": "FN",
+      "slots": {
+        "имя и ожидаемый IP": "из конфигурации",
+        "проверки": "QN05"
+      }
+    },
+    {
+      "id": "I-M1",
+      "name": "MQTT-брокер",
+      "parent": "FM",
+      "slots": {
+        "роль": "обмен сообщениями",
+        "listener": "адрес и порт из конфигурации",
+        "проверки": "QM01, QM02, QM03"
+      }
+    },
+    {
+      "id": "I-M2",
+      "name": "MQTT-клиент",
+      "parent": "FM",
+      "slots": {
+        "Client ID": "уникальный в пределах брокера",
+        "топик/фильтр": "из конфигурации",
+        "проверки": "QM02, QM03, QM04, QM05"
+      }
+    },
+    {
+      "id": "I-B1",
+      "name": "Контейнер backend",
+      "parent": "FB",
+      "slots": {
+        "роль": "среда выполнения Go backend",
+        "имя": "из развёртывания",
+        "проверки": "QB01, QB02, QB04"
+      }
+    },
+    {
+      "id": "I-B2",
+      "name": "PostgreSQL",
+      "parent": "FB",
+      "slots": {
+        "роль": "хранение данных",
+        "БД и роль": "из разрешённой конфигурации",
+        "проверки": "QB03"
+      }
+    },
+    {
+      "id": "I-B3",
+      "name": "Go backend",
+      "parent": "FB",
+      "slots": {
+        "роль": "бизнес-логика и API",
+        "endpoint": "из контракта API",
+        "проверки": "QB02, QB03, QB04, QB05"
+      }
+    },
+    {
+      "id": "I-U1",
+      "name": "Nginx",
+      "parent": "FU",
+      "slots": {
+        "роль": "обратный прокси",
+        "upstream": "из конфигурации",
+        "проверки": "QU01, QU04"
+      }
+    },
+    {
+      "id": "I-U2",
+      "name": "Веб-клиент",
+      "parent": "FU",
+      "slots": {
+        "роль": "отображение и команды",
+        "протоколы": "HTTP; WebSocket при наличии",
+        "проверки": "QU02, QU03, QU04, QU05"
+      }
+    }
+  ]
+}
