@@ -8,6 +8,7 @@
 !/README.md
 
 !/IISiT/
+!/Applied_aspects_of_graph_theory/
 
 
 # ==========================================
@@ -38,6 +39,7 @@ dist/
 
 # Rust
 target/
+dist/
 
 # Java
 .gradle/
