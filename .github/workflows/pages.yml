@@ -83,22 +83,9 @@ jobs:
               <ul>
                 <li><a href="./web/exam/">Экзаменационный проект (quiz)</a></li>
                 <li><a href="./web/digital_wind/">Digital Wind</a></li>
-                <li><a href="./web/Lab_2/">Лабораторная №2</a></li>
-                <li><a href="./web/Lab_3/">Лабораторная №3</a></li>
-                <li><a href="./web/Lab_4.1/">Лабораторная №4.1</a></li>
-                <li><a href="./web/Lab_4.2/">Лабораторная №4.2</a></li>
-                <li><a href="./web/Lab_5/">Лабораторная №5</a></li>
-                <li><a href="./web/Lab_6/">Лабораторная №6 (JS)</a></li>
               </ul>
             </section>
 
-            <section>
-              <h2>Другие дисциплины (без веб-деплоя)</h2>
-              <ul>
-                <li><a href="https://github.com/jarvbol/SSTU/tree/main/Computer_Vision">Computer Vision</a></li>
-                <li><a href="https://github.com/jarvbol/SSTU/tree/main/IISiT">ИИСиТ</a></li>
-              </ul>
-            </section>
           </body>
           </html>
           EOF
