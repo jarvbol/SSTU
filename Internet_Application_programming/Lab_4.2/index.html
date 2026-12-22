@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт с Flexbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: justify; 
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007BFF;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo img {
+            width: 50px;
+            margin-right: 10px;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            margin: 0 15px;
+        }
+
+        header nav ul li a {
+            color: white;
+            transition: color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        header .contacts {
+            display: flex;
+            align-items: center;
+        }
+
+        header .contacts a {
+            margin-left: 15px;
+        }
+
+        .banner {
+            position: relative;
+            height: 400px;
+            background: url('https://via.placeholder.com/1920x400') no-repeat center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .banner .left-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .banner .left-column a {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .banner .left-column a:hover {
+            background-color: #0056b3;
+        }
+
+        .banner .right-column {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .banner .right-column img {
+            position: absolute;
+            width: 50%;
+            animation: spin 5s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .float-section {
+            padding: 50px 0;
+        }
+
+        .float-section img {
+            float: center;
+            margin: 0 20px 20px 0;
+            width: 300px;
+        }
+
+        .news {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 50px 0;
+        }
+
+        .news .item {
+            background-color: #f9f9f9;
+            padding: 20px;
+            flex: 1 1 calc(33.333% - 40px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .news .item img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .news .item button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .news .item button:hover {
+            background-color: #0056b3;
+        }
+
+        .inline-block-section, .flex-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 50px 0;
+        }
+
+        .inline-block-section > div, .flex-section > div {
+            width: 48%;
+        }
+
+        .inline-block-section {
+            display: block;
+        }
+
+        .inline-block-section > div {
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .flex-section {
+            display: flex;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer .social-links a {
+            margin: 0 10px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #007BFF;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="./image/Logo.png" alt="Logo">
+            <span>Warhammer 40k</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#news">Новости</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="contacts">
+            <span>+7 (123) 456-78-90</span>
+            <a href="#"><img src="./image/Tg.png" alt="Telegram"></a>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="left-column">
+            <a href="#">Ссылка 1</a>
+            <a href="#">Ссылка 2</a>
+        </div>
+        <div class="right-column">
+            <img src="./image/Logo.png" alt="Анимация">
+        </div>
+    </section>
+
+    <section class="float-section container">
+        <img src="./image/Emperor.jpeg" alt="Изображение">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. <span style="color: red;">Важный текст</span> sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </section>
+
+    <section class="news container">
+        <div class="item">
+            <img src="./image/Robaut_Giliman.jpeg" alt="Новость 1">
+            <h3>Воскрешение Робаута Жиллимана</h3>
+            <p>Император воскресил примарха Робаута...</p>
+            <button>Подробнее</button>
+        </div>
+        <div class="item">
+            <img src="./image/Bolter.jpeg" alt="Новость 2">
+            <h3>Создана новая модель болтера</h3>
+            <p>Велизарий Коул значительно улучшил болтер...</p>
+            <button>Подробнее</button>
+        </div>
+        <div class="item">
+            <img src="./image/Black_hramovniki.jpg" alt="Новость 3">
+            <h3>Победа Черных Храмовников</h3>
+            <p>Черные Храмовники одержали очередную...</p>
+            <button>Подробнее</button>
+        </div>
+    </section>
+
+    <section class="inline-block-section container">
+        <div>
+            <h2>Заголовок</h2>
+            <p>Текст с использованием <span style="font-weight: bold;">display: inline-block</span>.</p>
+        </div>
+        <div>
+            <img src="https://via.placeholder.com/500" alt="Изображение">
+        </div>
+    </section>
+
+    <!-- Раздел flex -->
+    <section class="flex-section container">
+        <div>
+            <img src="https://via.placeholder.com/500" alt="Изображение">
+        </div>
+        <div>
+            <h2>Заголовок</h2>
+            <p>Текст с использованием <span style="font-style: italic;">display: flex</span>.</p>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><img src="https://via.placeholder.com/20" alt="Facebook"></a>
+            <a href="#"><img src="https://via.placeholder.com/20" alt="Instagram"></a>
+        </div>
+        <p>Контакты: +7 (123) 456-78-90 | info@example.com</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.493487904346!2d30.315794115384615!3d59.93878168182956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4696310fca5ba729%3A0xea9c53d4493c879f!2z0JHQvtC70YzRiNCw0Y8g0JrQvtC90LXRgtGB0LjQvSwgMTIvMTksINCe0LTQtdGH0LXQvdC40Y8sIDE5MTExOQ!5e0!3m2!1sru!2sru!4v1629793900209!5m2!1sru!2sru" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+</body>
+</html>

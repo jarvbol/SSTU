@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__logo">
+            <img src="./images/js_logo.png" alt="Логотип" class="header__icon">
+        </div>
+        <button id="themeToggle" class="header__theme-toggle">Change Theme</button>
+        <button id="newbutton" class="header__button">NEW Button</button>
+        <div class="header__user-info" id="userInfo"></div>
+    </header>
+
+
+
+    <main class="content">
+        <h1>Добро пожаловать на наш сайт!</h1>
+        <p>Здесь вы можете пройти тест по JavaScript и узнать больше о программировании.</p>
+        <nav>
+            <ul>
+                <li><a href="quiz.html">Пройти тест</a></li>
+            </ul>
+        </nav>
+
+
+        <section class="about-js">
+            <h2>Что такое JavaScript?</h2>
+            <p>
+                JavaScript — это мощный язык программирования, который используется для создания динамических и
+                интерактивных веб-сайтов. Он позволяет добавлять сложные функции на страницы, такие как анимации,
+                обработка данных и взаимодействие с пользователем.
+            </p>
+            <p>
+                Благодаря своей универсальности, JavaScript применяется не только в браузерах, но и на сервере
+                (например, с использованием Node.js). Это делает его одним из самых популярных языков программирования в
+                мире.
+            </p>
+        </section>
+        </section>
+
+
+        <section class="news">
+            <h2>Последние новости</h2>
+            <div class="news-grid">
+                <div class="news-item">
+                    <img src="images/news1.png" alt="Новость 1">
+                    <h3>Новые возможности ES2023</h3>
+                    <p>В этом году JavaScript получил новые функции, которые упрощают работу с массивами и объектами.
+                        Узнайте больше о последних обновлениях!</p>
+                </div>
+                <div class="news-item">
+                    <img src="images/news2.jpeg" alt="Новость 2">
+                    <h3>JavaScript в мобильной разработке</h3>
+                    <p>С помощью фреймворков, таких как React Native и Ionic, JavaScript теперь активно используется для
+                        создания мобильных приложений.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 jarv_bol. All rights reserved.</p>
+    </footer>
+
+    <div id="popup" class="popup hidden">
+        <div class="popup__content">
+            <span class="popup__close" id="closePopup">&times;</span>
+            <h2>Ваши результаты:</h2>
+            <div id="popupResults"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

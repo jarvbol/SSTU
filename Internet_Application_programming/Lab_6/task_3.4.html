@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изменение картинки</title>
+    <style>
+        img {
+            width: 200px;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+
+        .bordered {
+            border: 5px solid red;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <img id="image" src="../images/Logo.png" alt="Placeholder">
+    <button onclick="changeImage()">Изменить картинку</button>
+
+    <script>
+        let isChanged = false;
+
+        function changeImage() {
+            const img = document.getElementById("image");
+            if (!isChanged) {
+                img.src = "../images/Logo.png";
+                img.classList.add("bordered");
+            } else {
+                img.src = "../images/Logo.png";
+                img.classList.remove("bordered");
+            }
+            isChanged = !isChanged;
+        }
+    </script>
+</body>
+
+</html>

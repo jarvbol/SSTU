@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__logo">
+            <img src="./images/js_logo.png" alt="Логотип" class="header__icon">
+        </div>
+        <button id="themeToggle" class="header__theme-toggle">Change Theme</button>
+        <div class="header__user-info" id="userInfo"></div>
+    </header>
+
+    <main class="content quiz">
+        <h1>Тест по JavaScript</h1>
+        <form id="quizForm">
+
+        </form>
+        <button type="button" id="submitQuiz">Проверить ответы</button>
+        <div id="quizResults"></div>
+    </main>
+    <button id="scrollToTop" class="scroll-to-top hidden">↑</button>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 jarv_bol. All rights reserved.</p>
+    </footer>
+
+    <div id="popup" class="popup hidden">
+        <div class="popup__content">
+            <span class="popup__close" id="closePopup">&times;</span>
+            <h2>Ваши результаты:</h2>
+            <div id="popupResults"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

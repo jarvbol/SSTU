@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по JavaScript</title>
+</head>
+
+<body>
+    <h1>Тест по JavaScript</h1>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Завершить тест</button>
+    <div id="result"></div>
+
+    <script>
+        const quizData = [
+            { question: "Результат 2 + 2?", answer: "4" },
+            { question: "Какой тип данных у 'true'?", answer: "boolean" },
+            { question: "Что такое NaN?", answer: "Not a Number" },
+            { question: "Какой метод добавляет элемент в конец массива?", answer: "push" },
+            { question: "Какой оператор используется для сравнения без приведения типов?", answer: "===" }
+        ];
+
+        let userAnswers = [];
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById("quiz");
+            quizData.forEach((q, index) => {
+                quizContainer.innerHTML += `
+                    <div>
+                        <p>${index + 1}. ${q.question}</p>
+                        <input type="text" id="answer-${index}">
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            const resultContainer = document.getElementById("result");
+            resultContainer.innerHTML = "<h2>Результаты:</h2>";
+
+            quizData.forEach((q, index) => {
+                const userAnswer = document.getElementById(`answer-${index}`).value.trim();
+                userAnswers.push(userAnswer);
+                if (userAnswer === q.answer) {
+                    score++;
+                    resultContainer.innerHTML += `<p>${index + 1}. Верно: ${q.answer}</p>`;
+                } else {
+                    resultContainer.innerHTML += `<p>${index + 1}. Неверно: ваш ответ "${userAnswer}", правильный ответ "${q.answer}".</p>`;
+                }
+            });
+
+            resultContainer.innerHTML += `<h3>Итоговый балл: ${score}/${quizData.length}</h3>`;
+        }
+
+        renderQuiz();
+    </script>
+</body>
+
+</html>

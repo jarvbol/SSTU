@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма заказа товаров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border: 0px solid black;
+            border-collapse: collapse;
+            margin: auto;
+            width: 600px; 
+        }
+        td {
+            border: 0px solid black;
+            padding: 5px;
+            vertical-align: middle;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 95%; 
+            box-sizing: border-box;
+        }
+        textarea {
+            width: 98%;
+            height: 50px;
+            box-sizing: border-box;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .buttons {
+            text-align: center;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Форма заказа товаров</h2>
+    <form>
+        <table>
+            <tr>
+                <td colspan="1" style="width: 200px;">
+                    <label>Фамилия</label>
+                    <input type="text" name="surname" required pattern="^[А-Яа-яЁё]+$" title="На русском, сука!">
+                </td>
+                <td rowspan="4" style="width: 150px;">
+                    <b>Доставка</b><br>
+                    <input type="radio" name="delivery" value="Почта"> Почта <br>
+                    <input type="radio" name="delivery" value="Курьер"> Курьер <br>
+                    <input type="radio" name="delivery" value="Самовывоз" checked> Самовывоз
+                </td>
+            </tr>
+            <tr>
+                <td colspan="1">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required minlength="8" title="Не менее 8 символов" >
+                </td>
+            </tr>
+            <tr>
+                <td colspan="1">
+                    <label>Адрес получателя</label>
+                    <input type="text" name="address">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="1">
+                    <label>Количество</label>
+                    <input type="number" name="quantity" min="0" max="10">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="1">
+                    <label>Наименование товара</label>
+                    <select name="product">
+                        <option>Конфеты</option>
+                        <option>Шоколад</option>
+                        <option>Печенье</option>
+                    </select>
+                </td>
+                <td rowspan="3">
+                    <div class="checkbox-label">
+                        <label>Требуется приходный ордер</label>
+                        <input type="checkbox" name="invoice">
+                    </div>
+                    <b>Дополнительная информация:</b>
+                    <textarea name="additional_info"></textarea>
+                    <div class="buttons">
+                        <button type="submit">Отправить</button>
+                        <button type="reset">Обновить</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геометрические фигуры</title>
+    <style>
+        .shape {
+            width: 100px;
+            height: 100px;
+            margin: 20px;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            font-size: 14px;
+            color: black; 
+        }
+
+        .container {
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            min-height: 100vh; 
+        }
+
+        .orange-square {
+            background-color: orange;
+        }
+
+        .yellow-circle {
+            background-color: yellow;
+            border: 3px solid green;
+            border-radius: 50%;
+        }
+
+        .green-rounded-square {
+            background-color: green;
+            border: 3px solid red;
+            border-radius: 17px;
+        }
+
+        .blue-square {
+            width: 150px;
+            height: 150px;
+            background-color: cyan;
+        }
+
+        .white-circle {
+            background-color: white;
+            border: 3px solid darkorange;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Геометрические фигуры</h1>
+
+    <div class="container">
+        <div class="shape orange-square">Text</div>
+
+        <div class="shape yellow-circle">Text</div>
+
+        <div class="shape green-rounded-square">Text</div>
+
+        <div class="shape blue-square">Text</div>
+
+        <div class="shape white-circle">Text</div>
+    </div>
+</body>
+</html>

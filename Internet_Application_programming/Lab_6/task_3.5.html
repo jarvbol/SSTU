@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточки товаров</title>
+    <style>
+        .card {
+            width: 200px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="createCard()">Создать карточку</button>
+    <div id="container"></div>
+    <script>
+        const products = [
+            { image: "./images/model1.gif ", title: "Товар 1", description: "Описание товара 1" },
+            { image: "./images/model2.gif ", title: "Товар 2", description: "Описание товара 2" },
+            { image: "./images/model3.gif", title: "Товар 3", description: "Описание товара 3" }
+        ];
+
+        function createCard() {
+            const container = document.getElementById("container");
+
+            const product = products[Math.floor(Math.random() * products.length)];
+            const card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.title}">
+                <h3>${product.title}</h3>
+                <p>${product.description}</p>
+            `;
+
+            container.appendChild(card);
+        }
+    </script>
+</body>
+
+</html>

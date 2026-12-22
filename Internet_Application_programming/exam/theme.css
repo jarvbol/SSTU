@@ -1,0 +1,29 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --header-bg-color: rgb(1, 1, 10, 0.852);
+    --header-text-color: #ffffff;
+    --accent-color: #8dbbdc;
+    --accent-hover-color: #082039;
+    --question-bg-color: #e3f2fd;
+    --footer-bg-color: #ffffff;
+    --footer-text-color: #000000;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --header-bg-color: rgba(1, 1, 10, 0.852);
+    --header-text-color: #ffffff;
+    --accent-color: #33334d;
+    --accent-hover-color: #9c5ccf;
+    --question-bg-color: #33334d;
+    --footer-bg-color: rgb(1, 1, 10, 0.852);
+    --footer-text-color: #e0e0e0;
+}
+
+
+[button-theme1="2"] .header__theme-toggle {
+    --header-text-color: #b01d1d;
+    color: var(--header-text-color);
+}

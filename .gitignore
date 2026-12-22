@@ -10,7 +10,8 @@
 !/IISiT/
 !/Applied_aspects_of_graph_theory/
 !/Computer_Vision/
-Computer_Vision/**/models/*.pth
+!/Internet_Application_programming/
+
 
 
 # ==========================================
@@ -80,5 +81,6 @@ build/
 # Temporary Office files
 ~$*
 
-
+# ML models
 *.pth
+
