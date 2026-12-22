@@ -1,0 +1,306 @@
+:root {
+  color-scheme: light;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f7f8fa;
+  color: #202b38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+}
+
+.layout {
+  width: min(1120px, calc(100% - 40px));
+  margin: 34px auto 60px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+
+.panel,
+.table-wrap {
+  background: #fff;
+  border: 1px solid #dfe4eb;
+  border-radius: 10px;
+}
+
+.panel {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.login-panel {
+  max-width: 660px;
+}
+
+.form-grid,
+.fields,
+.report-toolbar {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+}
+
+.form-grid {
+  grid-template-columns: 1fr 1fr auto;
+}
+
+.fields {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.loan-fields {
+  grid-template-columns: 2fr 1.3fr 1fr auto;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #415065;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 7px;
+  padding: 0 11px;
+  color: #202b38;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid #8cb4e7;
+  outline-offset: 2px;
+}
+
+button {
+  border: 1px solid #245a9b;
+  border-radius: 7px;
+  background: #245a9b;
+  color: #fff;
+  padding: 9px 15px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(.96);
+}
+
+button.subtle,
+button.tab {
+  background: #fff;
+  color: #245a9b;
+  border-color: #cad5e5;
+}
+
+button.tab.active {
+  background: #245a9b;
+  color: #fff;
+  border-color: #245a9b;
+}
+
+.current-user,
+.tabs,
+.form-actions,
+.index-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.current-user span {
+  font-weight: 600;
+}
+
+.tabs {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-top h2 {
+  margin: 0;
+}
+
+.form-actions {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+}
+
+.inline-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.inline-check input {
+  width: 18px;
+  height: 18px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  min-height: 74px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebeff4;
+  vertical-align: middle;
+}
+
+th {
+  color: #536175;
+  font-weight: 650;
+  background: #f3f5f8;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+td:last-child {
+  white-space: nowrap;
+}
+
+td button {
+  font-size: 12px;
+  padding: 6px 9px;
+  margin-right: 6px;
+}
+
+.danger {
+  color: #b02828 !important;
+  border-color: #edbaba !important;
+  background: #fff !important;
+}
+
+.report-toolbar {
+  grid-template-columns: minmax(240px, 2fr) minmax(180px, 1fr) auto;
+}
+
+.report-toolbar button {
+  min-height: 39px;
+}
+
+.report-result:empty {
+  display: none;
+}
+
+.index-actions {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.index-result {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 13px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.message {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #c7d7eb;
+  border-radius: 8px;
+  background: #eef5ff;
+  white-space: pre-wrap;
+}
+
+.message.error {
+  border-color: #efc0c0;
+  color: #a22222;
+  background: #fff2f2;
+}
+
+@media (max-width: 900px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loan-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid,
+  .report-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 570px) {
+  .layout {
+    width: calc(100% - 24px);
+    margin: 20px auto 40px;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fields,
+  .loan-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}

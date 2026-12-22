@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЛР №10 — MongoDB REST API</title>
+<style>
+:root {font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#e7edf4;background:#10151d}
+* {box-sizing:border-box}
+body {max-width:980px;margin:32px auto;padding:0 18px}
+h1 {font-size:1.75rem;margin-bottom:7px} p {color:#a9b7c9}
+.panel {background:#192230;border:1px solid #344253;border-radius:12px;padding:20px;margin:18px 0}
+form {display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label {display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px;color:#a9b7c9;font-size:.9rem}
+input {background:#0f1825;border:1px solid #45566a;border-radius:6px;padding:10px;color:white;font-size:1rem}
+button {border:0;background:#397dd9;color:white;padding:11px 14px;border-radius:6px;cursor:pointer}
+button:hover {filter:brightness(1.12)}button.secondary {background:#415269}
+button.danger {background:#b24653}
+.tablewrap {overflow-x:auto}table {width:100%;border-collapse:collapse}th,td {border-bottom:1px solid #344253;padding:11px;text-align:left}th {color:#b6c9df}
+.actions {display:flex;gap:8px}#feedback {min-height:1.4em;color:#9bdcc1}#feedback.error {color:#ff9ca7}
+code {font-family:ui-monospace,Menlo,monospace;color:#b6d4fa}
+@media(max-width:560px){body{margin:16px auto} .actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><h1>MongoDB · Лабораторная №10</h1><p>ASP.NET Core REST API — добавление, просмотр, редактирование и удаление пользователей.</p></header>
+<section class="panel">
+<h2 id="formTitle">Добавить пользователя</h2>
+<form id="userForm">
+<input type="hidden" id="userId">
+<label>Имя<input id="userName" maxlength="80" placeholder="Например, Анна" required autocomplete="off"></label>
+<label>Возраст<input id="userAge" type="number" min="0" max="130" required placeholder="Возраст"></label>
+<button type="submit" id="saveBtn">Сохранить</button>
+<button type="button" class="secondary" id="resetBtn">Сбросить</button>
+</form><p id="feedback" role="status" aria-live="polite"></p>
+</section>
+<section class="panel"><h2>Список пользователей <small id="count"></small></h2>
+<div class="tablewrap"><table><thead><tr><th>Имя</th><th>Возраст</th><th>ID</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+let users = [];
+function message(text, isError = false) { $('feedback').textContent = text; $('feedback').classList.toggle('error', isError); }
+async function request(url, opts = {}) {
+  const res = await fetch(url, { ...opts, headers: {'Accept':'application/json', ...(opts.body ? {'Content-Type':'application/json'} : {})} });
+  let data = null;
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok) throw new Error(data?.message ?? `HTTP ${res.status}`);
+  return data;
+}
+function reset() {
+  $('userId').value = ''; $('userName').value = ''; $('userAge').value = '';
+  $('formTitle').textContent = 'Добавить пользователя'; $('saveBtn').textContent = 'Сохранить';
+}
+function render() {
+  const tbody = $('rows'); tbody.replaceChildren();
+  $('count').textContent = `(${users.length})`;
+  for (const user of users) {
+    const tr = document.createElement('tr');
+    for (const value of [user.name, user.age, user.id]) {
+      const td = document.createElement('td'); td.textContent = String(value); tr.append(td);
+    }
+    const td = document.createElement('td'); td.className = 'actions';
+    const edit = document.createElement('button'); edit.textContent = 'Изменить'; edit.className = 'secondary';
+    edit.addEventListener('click', () => {
+      $('userId').value = user.id; $('userName').value = user.name; $('userAge').value = user.age;
+      $('formTitle').textContent = 'Изменить пользователя'; $('saveBtn').textContent = 'Обновить';
+      $('userName').focus(); window.scrollTo({top:0,behavior:'smooth'});
+    });
+    const del = document.createElement('button'); del.textContent = 'Удалить'; del.className = 'danger';
+    del.addEventListener('click', async () => {
+      if (!confirm(`Удалить пользователя ${user.name}?`)) return;
+      try { await request(`/api/users/${user.id}`, {method:'DELETE'}); await load(); reset(); message('Пользователь удалён'); }
+      catch (e) { message(e.message, true); }
+    });
+    td.append(edit, del); tr.append(td); tbody.append(tr);
+  }
+}
+async function load() {
+  users = await request('/api/users'); render();
+}
+$('userForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const id = $('userId').value;
+  const payload = {name: $('userName').value.trim(), age: Number($('userAge').value)};
+  if (!payload.name || !Number.isInteger(payload.age) || payload.age < 0 || payload.age > 130) { message('Проверь имя и возраст',true); return; }
+  try {
+    await request(id ? `/api/users/${id}` : '/api/users', {method:id?'PUT':'POST', body:JSON.stringify(payload)});
+    reset(); await load(); message(id ? 'Пользователь обновлён' : 'Пользователь создан');
+  } catch (e) { message(e.message,true); }
+});
+$('resetBtn').addEventListener('click', reset);
+load().catch(e => message('Нет подключения к API: '+e.message, true));
+</script>
+</body></html>

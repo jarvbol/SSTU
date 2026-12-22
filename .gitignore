@@ -11,6 +11,7 @@
 !/Applied_aspects_of_graph_theory/
 !/Computer_Vision/
 !/Internet_Application_programming/
+!/MongoDB/
 
 
 
@@ -84,3 +85,6 @@ build/
 # ML models
 *.pth
 
+# MongoDB 
+MongoDB/**/compose.yaml
+MongoDB/**/*.sh
