@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'Applied_aspects_of_graph_theory/**'
+      - 'Internet_Application_programming/**'
       - '.github/workflows/pages.yml'
 
   workflow_dispatch:
@@ -46,6 +47,10 @@ jobs:
             --public-url /SSTU/graph-lab/ \
             --dist "$GITHUB_WORKSPACE/_site/graph-lab"
 
+      - name: Deploy static web projects
+        run: |
+          cp -r Internet_Application_programming _site/web
+
       - name: Create SSTU landing page
         run: |
           cat > _site/index.html <<'EOF'
@@ -53,17 +58,47 @@ jobs:
           <html lang="ru">
           <head>
             <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>SSTU — Учебные проекты</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+              section { margin-bottom: 2rem; }
+              h2 { border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+              ul { line-height: 1.9; }
+              a { color: #0969da; }
+            </style>
           </head>
           <body>
             <h1>СГТУ — Учебные проекты</h1>
-            <ul>
-              <li>
-                <a href="./graph-lab/">
-                  Прикладные аспекты теории графов
-                </a>
-              </li>
-            </ul>
+
+            <section>
+              <h2>Прикладные аспекты теории графов</h2>
+              <ul>
+                <li><a href="./graph-lab/">Graph Lab — визуализатор графов (Rust + WASM)</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Интернет-программирование</h2>
+              <ul>
+                <li><a href="./web/exam/">Экзаменационный проект (quiz)</a></li>
+                <li><a href="./web/digital_wind/">Digital Wind</a></li>
+                <li><a href="./web/Lab_2/">Лабораторная №2</a></li>
+                <li><a href="./web/Lab_3/">Лабораторная №3</a></li>
+                <li><a href="./web/Lab_4.1/">Лабораторная №4.1</a></li>
+                <li><a href="./web/Lab_4.2/">Лабораторная №4.2</a></li>
+                <li><a href="./web/Lab_5/">Лабораторная №5</a></li>
+                <li><a href="./web/Lab_6/">Лабораторная №6 (JS)</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Другие дисциплины (без веб-деплоя)</h2>
+              <ul>
+                <li><a href="https://github.com/jarvbol/SSTU/tree/main/Computer_Vision">Computer Vision</a></li>
+                <li><a href="https://github.com/jarvbol/SSTU/tree/main/IISiT">ИИСиТ</a></li>
+              </ul>
+            </section>
           </body>
           </html>
           EOF
