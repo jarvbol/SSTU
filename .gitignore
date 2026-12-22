@@ -1,5 +1,5 @@
 # ==========================================
-# Allowed subjects
+# Allowed subjects and repository files
 # ==========================================
 
 /*
@@ -12,17 +12,32 @@
 
 
 # ==========================================
+# GitHub configuration
+# ==========================================
+
+!/.github/
+/.github/*
+
+!/.github/workflows/
+/.github/workflows/*
+
+!/.github/workflows/pages.yml
+
+
+# ==========================================
 # Global exclusions
 # ==========================================
 
+# macOS
 .DS_Store
+.AppleDouble
 
 # IDE
 .idea/
 .vscode/
 
 # AI agent runtime
-.github/modernize/
+**/.github/modernize/
 
 # Python
 __pycache__/
@@ -39,7 +54,6 @@ dist/
 
 # Rust
 target/
-dist/
 
 # Java
 .gradle/
@@ -52,6 +66,7 @@ obj/
 # Build artifacts
 build/
 *.log
+/_site/
 
 # Secrets
 .env
