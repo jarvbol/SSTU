@@ -1,0 +1,570 @@
+{
+  "version": "4.0",
+  "seed": 42,
+  "input_images": 3911,
+  "counts": {
+    "train": 2818,
+    "val": 78,
+    "test": 78
+  },
+  "sources": {
+    "commons": 399,
+    "openverse": 18,
+    "electrocom61": 2540,
+    "rf100": 17
+  },
+  "audit": {
+    "reviewed": 1018,
+    "supplement_reviewed": 426,
+    "supplement_eligible_eval": 74,
+    "supplement_train_only": 47,
+    "supplement_rejected": 305,
+    "supplement_retained": 118,
+    "reviewed_eval": 248,
+    "reviewed_train": 233,
+    "rejected": 537,
+    "unreviewed_web": 353,
+    "unreviewed_web_retained": 0,
+    "electrocom61_train": 2540,
+    "excluded_from_heldout_groups": 47,
+    "series_reviewed": 70
+  },
+  "minimum_training_recommended": 30,
+  "minimum_each_holdout_recommended": 5,
+  "incomplete_classes": [
+    "04_axial_inductor"
+  ],
+  "weak_classes": [
+    "02_glass_diode",
+    "03_plastic_diode",
+    "04_axial_inductor",
+    "05_axial_capacitor",
+    "06_radial_electrolytic",
+    "07_ceramic_disc",
+    "09_trimmer",
+    "10_potentiometer",
+    "11_transistor_to92",
+    "12_transistor_to220",
+    "14_photoresistor",
+    "17_transformer",
+    "20_tact_switch",
+    "21_piezo_buzzer",
+    "22_terminal_block"
+  ],
+  "minimum_coverage_met": false,
+  "classes": [
+    {
+      "class_id": 0,
+      "slug": "01_axial_resistor",
+      "name_ru": "Выводной резистор",
+      "train": 170,
+      "val": 5,
+      "test": 5,
+      "total": 180,
+      "soviet_or_russian": 13,
+      "input_count": 193,
+      "audit": {
+        "reviewed_eval": 11,
+        "unreviewed_web": 4,
+        "electrocom61_train": 157,
+        "reviewed_train": 12,
+        "rejected": 9
+      },
+      "independent_reviewed_eval_groups": 11,
+      "train_groups": 66,
+      "sources": {
+        "commons": 19,
+        "electrocom61": 157,
+        "openverse": 4
+      }
+    },
+    {
+      "class_id": 1,
+      "slug": "02_glass_diode",
+      "name_ru": "Выводной диод в стеклянном корпусе",
+      "train": 200,
+      "val": 2,
+      "test": 2,
+      "total": 204,
+      "soviet_or_russian": 5,
+      "input_count": 221,
+      "audit": {
+        "electrocom61_train": 195,
+        "reviewed_eval": 6,
+        "rejected": 17,
+        "reviewed_train": 3
+      },
+      "independent_reviewed_eval_groups": 5,
+      "train_groups": 198,
+      "sources": {
+        "openverse": 1,
+        "commons": 8,
+        "electrocom61": 195
+      }
+    },
+    {
+      "class_id": 2,
+      "slug": "03_plastic_diode",
+      "name_ru": "Выводной диод в пластиковом корпусе",
+      "train": 195,
+      "val": 2,
+      "test": 2,
+      "total": 199,
+      "soviet_or_russian": 0,
+      "input_count": 208,
+      "audit": {
+        "rejected": 9,
+        "electrocom61_train": 195,
+        "reviewed_eval": 4
+      },
+      "independent_reviewed_eval_groups": 4,
+      "train_groups": 156,
+      "sources": {
+        "commons": 4,
+        "electrocom61": 195
+      }
+    },
+    {
+      "class_id": 3,
+      "slug": "04_axial_inductor",
+      "name_ru": "Аксиальный дроссель",
+      "train": 2,
+      "val": 0,
+      "test": 0,
+      "total": 2,
+      "soviet_or_russian": 0,
+      "input_count": 74,
+      "audit": {
+        "rejected": 72,
+        "reviewed_eval": 2
+      },
+      "independent_reviewed_eval_groups": 2,
+      "train_groups": 2,
+      "sources": {
+        "commons": 2
+      }
+    },
+    {
+      "class_id": 4,
+      "slug": "05_axial_capacitor",
+      "name_ru": "Аксиальный конденсатор",
+      "train": 21,
+      "val": 5,
+      "test": 5,
+      "total": 31,
+      "soviet_or_russian": 27,
+      "input_count": 97,
+      "audit": {
+        "unreviewed_web": 5,
+        "reviewed_eval": 20,
+        "reviewed_train": 15,
+        "rejected": 57
+      },
+      "independent_reviewed_eval_groups": 14,
+      "train_groups": 8,
+      "sources": {
+        "commons": 30,
+        "openverse": 1
+      }
+    },
+    {
+      "class_id": 5,
+      "slug": "06_radial_electrolytic",
+      "name_ru": "Электролитический конденсатор с радиальными выводами",
+      "train": 213,
+      "val": 2,
+      "test": 2,
+      "total": 217,
+      "soviet_or_russian": 17,
+      "input_count": 300,
+      "audit": {
+        "reviewed_train": 14,
+        "unreviewed_web": 58,
+        "reviewed_eval": 5,
+        "electrocom61_train": 198,
+        "rejected": 25
+      },
+      "independent_reviewed_eval_groups": 5,
+      "train_groups": 209,
+      "sources": {
+        "commons": 19,
+        "electrocom61": 198
+      }
+    },
+    {
+      "class_id": 6,
+      "slug": "07_ceramic_disc",
+      "name_ru": "Керамический дисковый конденсатор",
+      "train": 285,
+      "val": 3,
+      "test": 3,
+      "total": 291,
+      "soviet_or_russian": 0,
+      "input_count": 300,
+      "audit": {
+        "reviewed_train": 9,
+        "reviewed_eval": 8,
+        "electrocom61_train": 274,
+        "rejected": 9
+      },
+      "independent_reviewed_eval_groups": 7,
+      "train_groups": 284,
+      "sources": {
+        "commons": 11,
+        "openverse": 6,
+        "electrocom61": 274
+      }
+    },
+    {
+      "class_id": 7,
+      "slug": "08_film_capacitor",
+      "name_ru": "Плёночный конденсатор",
+      "train": 181,
+      "val": 5,
+      "test": 5,
+      "total": 191,
+      "soviet_or_russian": 8,
+      "input_count": 287,
+      "audit": {
+        "electrocom61_train": 175,
+        "unreviewed_web": 68,
+        "rejected": 25,
+        "reviewed_train": 8,
+        "reviewed_eval": 11
+      },
+      "independent_reviewed_eval_groups": 10,
+      "train_groups": 125,
+      "sources": {
+        "commons": 16,
+        "electrocom61": 175
+      }
+    },
+    {
+      "class_id": 8,
+      "slug": "09_trimmer",
+      "name_ru": "Подстроечный резистор",
+      "train": 124,
+      "val": 4,
+      "test": 4,
+      "total": 132,
+      "soviet_or_russian": 5,
+      "input_count": 204,
+      "audit": {
+        "reviewed_train": 23,
+        "reviewed_eval": 8,
+        "electrocom61_train": 124,
+        "unreviewed_web": 36,
+        "rejected": 13
+      },
+      "independent_reviewed_eval_groups": 8,
+      "train_groups": 123,
+      "sources": {
+        "commons": 8,
+        "electrocom61": 124
+      }
+    },
+    {
+      "class_id": 9,
+      "slug": "10_potentiometer",
+      "name_ru": "Потенциометр",
+      "train": 183,
+      "val": 2,
+      "test": 2,
+      "total": 187,
+      "soviet_or_russian": 3,
+      "input_count": 196,
+      "audit": {
+        "reviewed_eval": 5,
+        "electrocom61_train": 170,
+        "reviewed_train": 12,
+        "rejected": 9
+      },
+      "independent_reviewed_eval_groups": 5,
+      "train_groups": 178,
+      "sources": {
+        "commons": 17,
+        "electrocom61": 170
+      }
+    },
+    {
+      "class_id": 10,
+      "slug": "11_transistor_to92",
+      "name_ru": "Транзистор TO-92",
+      "train": 162,
+      "val": 3,
+      "test": 3,
+      "total": 168,
+      "soviet_or_russian": 0,
+      "input_count": 178,
+      "audit": {
+        "reviewed_eval": 7,
+        "unreviewed_web": 1,
+        "electrocom61_train": 158,
+        "rejected": 9,
+        "reviewed_train": 3
+      },
+      "independent_reviewed_eval_groups": 7,
+      "train_groups": 162,
+      "sources": {
+        "commons": 10,
+        "electrocom61": 158
+      }
+    },
+    {
+      "class_id": 11,
+      "slug": "12_transistor_to220",
+      "name_ru": "Транзистор TO-220",
+      "train": 195,
+      "val": 4,
+      "test": 4,
+      "total": 203,
+      "soviet_or_russian": 1,
+      "input_count": 224,
+      "audit": {
+        "unreviewed_web": 1,
+        "rejected": 12,
+        "reviewed_eval": 10,
+        "electrocom61_train": 188,
+        "reviewed_train": 13
+      },
+      "independent_reviewed_eval_groups": 8,
+      "train_groups": 194,
+      "sources": {
+        "commons": 15,
+        "electrocom61": 188
+      }
+    },
+    {
+      "class_id": 12,
+      "slug": "13_led",
+      "name_ru": "Светодиод",
+      "train": 241,
+      "val": 5,
+      "test": 5,
+      "total": 251,
+      "soviet_or_russian": 0,
+      "input_count": 300,
+      "audit": {
+        "reviewed_eval": 17,
+        "rejected": 6,
+        "reviewed_train": 9,
+        "electrocom61_train": 225,
+        "unreviewed_web": 43
+      },
+      "independent_reviewed_eval_groups": 16,
+      "train_groups": 184,
+      "sources": {
+        "commons": 26,
+        "electrocom61": 225
+      }
+    },
+    {
+      "class_id": 13,
+      "slug": "14_photoresistor",
+      "name_ru": "Фоторезистор",
+      "train": 132,
+      "val": 4,
+      "test": 4,
+      "total": 140,
+      "soviet_or_russian": 10,
+      "input_count": 239,
+      "audit": {
+        "unreviewed_web": 79,
+        "rejected": 17,
+        "reviewed_train": 13,
+        "reviewed_eval": 14,
+        "electrocom61_train": 116
+      },
+      "independent_reviewed_eval_groups": 9,
+      "train_groups": 78,
+      "sources": {
+        "commons": 24,
+        "electrocom61": 116
+      }
+    },
+    {
+      "class_id": 14,
+      "slug": "15_crystal",
+      "name_ru": "Кварцевый резонатор",
+      "train": 42,
+      "val": 5,
+      "test": 5,
+      "total": 52,
+      "soviet_or_russian": 37,
+      "input_count": 117,
+      "audit": {
+        "reviewed_train": 31,
+        "reviewed_eval": 21,
+        "rejected": 40,
+        "unreviewed_web": 25
+      },
+      "independent_reviewed_eval_groups": 15,
+      "train_groups": 29,
+      "sources": {
+        "commons": 46,
+        "rf100": 6
+      }
+    },
+    {
+      "class_id": 15,
+      "slug": "16_relay",
+      "name_ru": "Электромагнитное реле",
+      "train": 46,
+      "val": 5,
+      "test": 5,
+      "total": 56,
+      "soviet_or_russian": 25,
+      "input_count": 118,
+      "audit": {
+        "reviewed_train": 15,
+        "rejected": 36,
+        "reviewed_eval": 41,
+        "unreviewed_web": 26
+      },
+      "independent_reviewed_eval_groups": 25,
+      "train_groups": 22,
+      "sources": {
+        "commons": 56
+      }
+    },
+    {
+      "class_id": 16,
+      "slug": "17_transformer",
+      "name_ru": "Трансформатор",
+      "train": 19,
+      "val": 2,
+      "test": 2,
+      "total": 23,
+      "soviet_or_russian": 3,
+      "input_count": 92,
+      "audit": {
+        "reviewed_eval": 6,
+        "rejected": 69,
+        "reviewed_train": 17
+      },
+      "independent_reviewed_eval_groups": 5,
+      "train_groups": 18,
+      "sources": {
+        "commons": 9,
+        "openverse": 3,
+        "rf100": 11
+      }
+    },
+    {
+      "class_id": 17,
+      "slug": "18_dip_ic",
+      "name_ru": "Микросхема DIP",
+      "train": 195,
+      "val": 5,
+      "test": 5,
+      "total": 205,
+      "soviet_or_russian": 3,
+      "input_count": 217,
+      "audit": {
+        "electrocom61_train": 190,
+        "rejected": 9,
+        "reviewed_eval": 12,
+        "reviewed_train": 6
+      },
+      "independent_reviewed_eval_groups": 10,
+      "train_groups": 168,
+      "sources": {
+        "openverse": 1,
+        "commons": 14,
+        "electrocom61": 190
+      }
+    },
+    {
+      "class_id": 18,
+      "slug": "19_fuse",
+      "name_ru": "Плавкий предохранитель",
+      "train": 71,
+      "val": 5,
+      "test": 5,
+      "total": 81,
+      "soviet_or_russian": 5,
+      "input_count": 85,
+      "audit": {
+        "reviewed_train": 5,
+        "reviewed_eval": 12,
+        "electrocom61_train": 66,
+        "rejected": 2
+      },
+      "independent_reviewed_eval_groups": 10,
+      "train_groups": 69,
+      "sources": {
+        "openverse": 1,
+        "commons": 14,
+        "electrocom61": 66
+      }
+    },
+    {
+      "class_id": 19,
+      "slug": "20_tact_switch",
+      "name_ru": "Тактовая кнопка",
+      "train": 117,
+      "val": 4,
+      "test": 4,
+      "total": 125,
+      "soviet_or_russian": 0,
+      "input_count": 140,
+      "audit": {
+        "reviewed_eval": 9,
+        "rejected": 14,
+        "reviewed_train": 8,
+        "electrocom61_train": 109
+      },
+      "independent_reviewed_eval_groups": 8,
+      "train_groups": 116,
+      "sources": {
+        "commons": 15,
+        "openverse": 1,
+        "electrocom61": 109
+      }
+    },
+    {
+      "class_id": 20,
+      "slug": "21_piezo_buzzer",
+      "name_ru": "Пьезоизлучатель",
+      "train": 10,
+      "val": 1,
+      "test": 1,
+      "total": 12,
+      "soviet_or_russian": 0,
+      "input_count": 22,
+      "audit": {
+        "reviewed_eval": 5,
+        "reviewed_train": 7,
+        "rejected": 10
+      },
+      "independent_reviewed_eval_groups": 5,
+      "train_groups": 9,
+      "sources": {
+        "commons": 12
+      }
+    },
+    {
+      "class_id": 21,
+      "slug": "22_terminal_block",
+      "name_ru": "Клеммная колодка",
+      "train": 14,
+      "val": 5,
+      "test": 5,
+      "total": 24,
+      "soviet_or_russian": 3,
+      "input_count": 99,
+      "audit": {
+        "reviewed_eval": 14,
+        "unreviewed_web": 7,
+        "rejected": 68,
+        "reviewed_train": 10
+      },
+      "independent_reviewed_eval_groups": 14,
+      "train_groups": 11,
+      "sources": {
+        "commons": 24
+      }
+    }
+  ],
+  "warning": "Review was performed on contact sheets. Parsa/RF100 approved crops are train-only. ElectroCom61 labels remain source annotations, not visually verified. Grouping reduces known leakage but cannot prove that all specimens are independent. Small holdouts yield approximate metrics. Russian/Soviet origin is metadata-based."
+}

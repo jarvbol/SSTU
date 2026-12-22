@@ -9,6 +9,7 @@
 
 !/IISiT/
 !/Applied_aspects_of_graph_theory/
+!/Computer_Vision/
 
 
 # ==========================================
@@ -77,3 +78,6 @@ build/
 
 # Temporary Office files
 ~$*
+
+
+.pth
